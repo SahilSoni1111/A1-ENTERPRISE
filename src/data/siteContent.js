@@ -93,14 +93,55 @@ export const productsSection = {
   cta: { label: "View All Products", href: "#" },
 };
 
-export const products = Array.from({ length: 6 }, (_, i) => ({
-  id: i + 1,
-  title: `Product Name ${String(i + 1).padStart(2, "0")}`,
-  category: "Category",
-  description: "Short product description placeholder.",
-  image: "",
-  href: "#",
-}));
+/*
+  Products with a `slug` and `details` get their own page at #/products/<slug>.
+  Products without them link to `href` instead.
+*/
+const pondLiner = {
+  id: 1,
+  slug: "pond-liner",
+  title: "RPE Pond Liner",
+  category: "Geomembrane",
+  description: "500 micron, Type 2, IS 15351 certified, UV-stabilised pond lining with installation.",
+  image: "/images/products/pond-liner-filled.jpg",
+  details: {
+    summary:
+      "Reinforced polyethylene (RPE) pond liner for farm ponds, fish ponds and water storage. UV-stabilised and certified to IS 15351, supplied and installed by our team at reasonable rates.",
+    price: {
+      amount: "₹145",
+      unit: "per sq. metre",
+      note: "500 micron · Type 2 · IS 15351",
+    },
+    specs: [
+      { label: "Material", value: "RPE (Reinforced Polyethylene)" },
+      { label: "Thickness", value: "500 micron" },
+      { label: "Standard", value: "IS 15351, Type 2" },
+      { label: "UV protection", value: "UV-stabilised" },
+      { label: "Warranty", value: "5 years" },
+      { label: "Installation", value: "Available on site" },
+    ],
+    applications: ["Agriculture and farm ponds", "Fisheries", "Water storage", "Covering materials"],
+    alsoAvailable: "RPE tarpaulins for agriculture and for covering materials are also available.",
+    gallery: [
+      { src: "/images/products/pond-liner-filled.jpg", alt: "Filled farm pond lined with RPE pond liner" },
+      { src: "/images/products/pond-liner-side.jpg", alt: "Lined pond with soil-anchored edges" },
+      { src: "/images/products/pond-liner-installation.jpg", alt: "Large pond liner during installation" },
+      { src: "/images/products/pond-liner-water.jpg", alt: "Lined pond storing clear water" },
+    ],
+  },
+};
+
+export const products = [
+  pondLiner,
+  ...Array.from({ length: 5 }, (_, i) => ({
+    id: i + 2,
+    title: `Product Name ${String(i + 2).padStart(2, "0")}`,
+    category: "Category",
+    description: "Short product description placeholder.",
+    image: "",
+    href: "#",
+  })),
+].map((p) => (p.slug ? { ...p, href: `#/products/${p.slug}` } : p));
 
 /* ---------- Applications ---------- */
 export const applicationsSection = {
@@ -197,7 +238,7 @@ export const contact = {
   details: [
     { icon: MapPin, label: "Address", value: "Your address here", href: "" },
     { icon: Phone, label: "Phone", value: "Your phone number", href: "" },
-    { icon: Mail, label: "Email", value: "Your email address", href: "" },
+    { icon: Mail, label: "Email", value: "nitinsoni@a1enterprise.org", href: "mailto:nitinsoni@a1enterprise.org" },
     { icon: Clock, label: "Working Hours", value: "Your working hours", href: "" },
   ],
   // Options for the "Product of interest" dropdown.
