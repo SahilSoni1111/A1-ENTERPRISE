@@ -152,22 +152,23 @@ const tarpaulin = {
   slug: "tarpaulin",
   title: "Tarpaulin",
   category: "Covers",
-  description: "UV-treated PE tarpaulins and truck tarpaulins in all sizes, for farms, transport and storage.",
+  description:
+    "UV-treated PE tarpaulins and truck tarpaulins in all sizes, for farms, transport and storage. Supplied with test certificate.",
   image: "/images/products/tarpaulin-blue-bales.jpg",
   details: {
     summary:
-      "Waterproof, UV-treated PE tarpaulins for covering crops, stored goods, trucks and materials. Available in all sizes, including truck tarpaulins, with delivery anywhere in India.",
+      "Waterproof, UV-treated PE tarpaulins for covering crops, stored goods, trucks and materials. Available in all sizes, including truck tarpaulins, supplied with a test certificate and delivered anywhere in India.",
     price: {
       amount: "₹190",
       unit: "per kg",
       tax: "+ GST",
       note: "UV-treated PE tarpaulin · All sizes",
     },
-    highlight: "UV treated · All sizes · Delivery anywhere in India",
+    highlight: "UV treated · Test certificate · All sizes · Delivery across India",
     overview: [
       "Rain, dust and sun spoil grain, fodder and stored material quickly. Our tarpaulins keep them dry and covered, in the field, in the godown and on the road.",
       "They are made from woven polyethylene laminated for water resistance, and UV-treated so they last through long outdoor use.",
-      "We stock standard sheet sizes and truck tarpaulins in every common size, in silver, orange and blue. Tarpaulins are priced by weight, packed in bales, and dispatched anywhere in India.",
+      "We stock standard sheet sizes and truck tarpaulins in every common size, in silver, orange and blue. Tarpaulins are priced by weight, packed in bales, supplied with a test certificate and dispatched anywhere in India.",
     ],
     specs: [
       { label: "Material", value: "PE (polyethylene) tarpaulin" },
@@ -176,6 +177,7 @@ const tarpaulin = {
       { label: "Colours", value: "Silver, orange, blue" },
       { label: "Pricing", value: "By weight, ₹190 per kg + GST" },
       { label: "Packing", value: "Bales" },
+      { label: "Test certificate", value: "Provided with every supply" },
       { label: "Delivery", value: "Anywhere in India" },
     ],
     applications: [
@@ -196,12 +198,58 @@ const tarpaulin = {
   },
 };
 
+const poultryCurtain = {
+  id: 3,
+  slug: "poultry-curtain",
+  title: "Poultry Curtain",
+  category: "Poultry",
+  description: "120 GSM curtains for poultry shed sides and ceilings. Supplied with test certificate.",
+  image: "/images/products/poultry-curtain-shed.jpg",
+  details: {
+    summary:
+      "120 GSM poultry curtains for the open sides and ceilings of poultry sheds. They keep out rain, wind and harsh sun, and help hold a steady temperature for the birds. Supplied with a test certificate.",
+    price: {
+      amount: "₹8",
+      unit: "per sq. metre",
+      tax: "+ GST",
+      note: "120 GSM poultry curtain",
+    },
+    highlight: "120 GSM · Test certificate · Delivery across India",
+    overview: [
+      "Birds grow best when the shed stays dry and the temperature stays steady. Poultry curtains close off the open sides of the shed against rain, cold wind and direct sun, and can be lowered or raised through the day to let in fresh air when it is needed.",
+      "Fitted inside under the roof, the same material works as a false ceiling that cuts the heat coming down from tin and cement sheets in summer.",
+      "Our curtains are 120 GSM, priced by area, and supplied with a test certificate. We deliver anywhere in India.",
+    ],
+    specs: [
+      { label: "Weight", value: "120 GSM" },
+      { label: "Use", value: "Side curtains and false ceilings" },
+      { label: "Pricing", value: "₹8 per sq. metre + GST" },
+      { label: "Test certificate", value: "Provided with every supply" },
+      { label: "Delivery", value: "Anywhere in India" },
+    ],
+    applications: [
+      "Side curtains for poultry sheds",
+      "False ceiling under shed roofs",
+      "Protection from rain, wind and sun",
+      "Broiler and layer farms",
+    ],
+    alsoAvailable: "Tarpaulins and green net for farms are also available.",
+    gallery: [
+      { src: "/images/products/poultry-curtain-shed.jpg", alt: "Poultry shed with curtain sides and ceiling" },
+      { src: "/images/products/poultry-curtain-ceiling.jpg", alt: "Curtain fitted as a false ceiling and side walls" },
+      { src: "/images/products/poultry-curtain-side.jpg", alt: "Side curtain on a poultry shed" },
+      { src: "/images/products/poultry-curtain-outside.jpg", alt: "Silver curtain along the outside of a shed" },
+    ],
+  },
+};
+
 export const products = [
   pondLiner,
   tarpaulin,
-  ...Array.from({ length: 4 }, (_, i) => ({
-    id: i + 3,
-    title: `Product Name ${String(i + 3).padStart(2, "0")}`,
+  poultryCurtain,
+  ...Array.from({ length: 3 }, (_, i) => ({
+    id: i + 4,
+    title: `Product Name ${String(i + 4).padStart(2, "0")}`,
     category: "Category",
     description: "Short product description placeholder.",
     image: "",
