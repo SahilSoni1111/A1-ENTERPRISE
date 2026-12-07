@@ -102,11 +102,11 @@ const pondLiner = {
   slug: "pond-liner",
   title: "RPE Pond Liner",
   category: "Geomembrane",
-  description: "500 micron, Type 2, IS 15351 certified, UV-stabilised pond lining with installation.",
+  description: "500 micron, Type 2, IS 15351, UV-stabilised pond lining. Supplied with test certificate and installation.",
   image: "/images/products/pond-liner-filled.jpg",
   details: {
     summary:
-      "Reinforced polyethylene (RPE) pond liner for farm ponds, fish ponds and water storage. UV-stabilised and certified to IS 15351, supplied and installed by our team at reasonable rates.",
+      "Reinforced polyethylene (RPE) pond liner for farm ponds, fish ponds and water storage. UV-stabilised and certified to IS 15351, supplied with a test certificate and installed by our team at reasonable rates.",
     price: {
       amount: "₹145",
       unit: "per sq. metre",
@@ -118,6 +118,7 @@ const pondLiner = {
       { label: "Standard", value: "IS 15351, Type 2" },
       { label: "UV protection", value: "UV-stabilised" },
       { label: "Warranty", value: "5 years" },
+      { label: "Test certificate", value: "Provided with every supply" },
       { label: "Installation", value: "Available on site" },
     ],
     applications: ["Agriculture and farm ponds", "Fisheries", "Water storage", "Covering materials"],
@@ -127,6 +128,12 @@ const pondLiner = {
       { src: "/images/products/pond-liner-side.jpg", alt: "Lined pond with soil-anchored edges" },
       { src: "/images/products/pond-liner-installation.jpg", alt: "Large pond liner during installation" },
       { src: "/images/products/pond-liner-water.jpg", alt: "Lined pond storing clear water" },
+      { src: "/images/products/pond-liner-slope.jpg", alt: "Pond liner on a sloped embankment" },
+      { src: "/images/products/pond-liner-ducks.jpg", alt: "Lined farm pond in use with ducks" },
+      { src: "/images/products/pond-liner-new-site.jpg", alt: "Newly installed pond liner on a farm" },
+      { src: "/images/products/pond-liner-filling.jpg", alt: "Large lined pond being filled with water" },
+      { src: "/images/products/pond-liner-sunset.jpg", alt: "Filled pond with liner on the embankments" },
+      { src: "/images/products/pond-liner-empty.jpg", alt: "Pond liner laid out before filling" },
     ],
   },
 };
