@@ -1,10 +1,11 @@
 import { ArrowRight } from "lucide-react";
 import Container from "../ui/Container";
 import LogoPlaceholder from "../ui/LogoPlaceholder";
-import { company, navLinks, headerCta, products, contact, footer } from "../../data/siteContent";
+import { company, navLinks, headerCta, products, contact, footer, ui } from "../../data/siteContent";
+import { WarliBand } from "../ui/Folk";
 
 function FooterHeading({ children }) {
-  return <h4 className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-white/50">{children}</h4>;
+  return <h4 className="text-sm font-semibold text-yellow">{children}</h4>;
 }
 
 const linkClass = "text-white/75 transition-colors hover:text-yellow";
@@ -24,7 +25,7 @@ export default function Footer() {
                 {footer.ctaLocal}
               </p>
             )}
-            <h3 className="mt-1 text-2xl font-extrabold sm:text-3xl">{footer.ctaTitle}</h3>
+            <h3 className="mt-1 font-display text-3xl font-normal sm:text-4xl">{footer.ctaTitle}</h3>
             <p className="mt-2 text-ink/75">{footer.ctaText}</p>
           </div>
           <a
@@ -101,7 +102,7 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <Container className="flex flex-col items-center justify-between gap-4 py-6 text-sm text-white/50 sm:flex-row">
           <p>
-            © {year} {company.name}. All rights reserved.
+            © {year} {company.name}. {ui.rights}
           </p>
           {footer.bottomLinks.length > 0 && (
           <ul className="flex gap-6">
@@ -114,10 +115,10 @@ export default function Footer() {
             ))}
           </ul>
           )}
-          <p>Countryside photos from Unsplash.</p>
+          <p>{ui.photoCredits}</p>
         </Container>
       </div>
-      <div className="brand-band h-1" aria-hidden="true" />
+      <WarliBand scene="farm" />
     </footer>
   );
 }

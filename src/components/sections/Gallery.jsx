@@ -41,9 +41,9 @@ export default function Gallery() {
   }, [active, close, prev, next]);
 
   return (
-    <section id="gallery" className="bg-skin py-20 sm:py-24 lg:py-28">
+    <section id="gallery" className="print-buta bg-skin py-20 sm:py-24 lg:py-28">
       <Container>
-        <SectionHeading index="07" eyebrow={gallerySection.eyebrow} title={gallerySection.title} description={gallerySection.description} />
+        <SectionHeading eyebrow={gallerySection.eyebrow} title={gallerySection.title} description={gallerySection.description} />
 
         <div className="mt-12 grid auto-rows-[12rem] grid-cols-2 gap-3 sm:auto-rows-[14rem] lg:grid-cols-4 lg:auto-rows-[13rem]">
           {gallery.map((item, i) => (
@@ -116,8 +116,8 @@ export default function Gallery() {
               <ImagePlaceholder label="Gallery Image" variant="dark" className="aspect-[16/10] w-full" />
             )}
             <figcaption className="mt-4 flex items-center justify-between text-white">
-              <span className="font-display font-bold">{gallery[active].title}</span>
-              <span className="font-mono text-xs text-white/60">
+              <span className="font-display">{gallery[active].title}</span>
+              <span className="font-medium text-xs text-white/60">
                 {active + 1} / {total}
               </span>
             </figcaption>

@@ -9,7 +9,6 @@ export default function Applications() {
     <section id="applications" className="py-20 sm:py-24 lg:py-28">
       <Container>
         <SectionHeading
-          index="03"
           eyebrow={applicationsSection.eyebrow}
           title={applicationsSection.title}
           description={applicationsSection.description}
@@ -19,12 +18,9 @@ export default function Applications() {
           {applications.map((app, i) => (
             <Reveal key={app.id} delay={(i % 3) * 60} as="figure">
               <ImagePlaceholder src={app.image} alt={app.title} label="Application Image" className="aspect-[3/2]" />
-              <figcaption className="mt-4 flex gap-4 border-t-2 border-ink pt-4">
-                <span className="font-mono text-xs text-red">{String(i + 1).padStart(2, "0")}</span>
-                <span>
-                  <span className="block font-display text-lg font-bold text-ink">{app.title}</span>
-                  <span className="mt-1 block text-sm text-muted">{app.text}</span>
-                </span>
+              <figcaption className="mt-4 border-l-4 border-yellow pl-4">
+                <span className="block font-display text-xl text-ink">{app.title}</span>
+                <span className="mt-1 block text-muted">{app.text}</span>
               </figcaption>
             </Reveal>
           ))}

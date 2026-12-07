@@ -20,7 +20,7 @@ export default function PhotoBand({ photo }) {
           </p>
         )}
         {line && (
-          <p className="mt-2 max-w-xl font-display text-2xl font-extrabold leading-tight text-white sm:text-4xl">{line}</p>
+          <p className="mt-2 max-w-xl font-display text-2xl leading-tight text-white sm:text-4xl">{line}</p>
         )}
       </Container>
       {credit && (

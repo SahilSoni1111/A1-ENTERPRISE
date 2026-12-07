@@ -20,11 +20,11 @@ export default function LogoPlaceholder({ variant = "light", showName = true, cl
       )}
       {showName && (
         <span className="leading-none">
-          <span className={`block font-display text-lg font-extrabold tracking-tight ${dark ? "text-white" : "text-ink"}`}>
+          <span className={`block font-display text-xl ${dark ? "text-white" : "text-ink"}`}>
             {company.wordmark}
           </span>
           <span
-            className={`mt-1 block font-mono text-[10px] uppercase tracking-[0.22em] ${
+            className={`mt-1 block font-medium text-xs ${
               dark ? "text-white/55" : "text-muted"
             }`}
           >

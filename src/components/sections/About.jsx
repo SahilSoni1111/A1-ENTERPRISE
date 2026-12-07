@@ -26,16 +26,15 @@ export default function About() {
             label="Image"
             className="col-span-2 aspect-square"
           />
-          <div className="col-span-2 flex flex-col justify-end bg-ink p-5 text-white">
-            <p className="font-display text-lg font-bold leading-tight">{about.badge.title}</p>
-            <p className="mt-1 text-sm text-white/60">{about.badge.text}</p>
-            <span className="brand-band mt-4 block h-1 w-12" aria-hidden="true" />
+          <div className="kantha col-span-2 flex flex-col justify-end bg-red p-6 text-yellow/70">
+            <p className="font-display text-2xl leading-tight text-white">{about.badge.title}</p>
+            <p className="mt-1 text-sm text-white/85">{about.badge.text}</p>
           </div>
         </Reveal>
 
         {/* Text */}
         <div className="lg:col-span-6 lg:pt-4">
-          <SectionHeading index="01" eyebrow={about.eyebrow} title={about.title} />
+          <SectionHeading eyebrow={about.eyebrow} title={about.title} />
           <Reveal delay={80} className="mt-6 space-y-4 text-base leading-relaxed text-muted sm:text-lg">
             {about.paragraphs.map((p, i) => (
               <p key={i}>{p}</p>
@@ -45,7 +44,7 @@ export default function About() {
             <ul className="mt-8 grid border-t border-line sm:grid-cols-2">
               {about.points.map((point, i) => (
                 <li key={i} className="flex items-center gap-3 border-b border-line py-3.5 font-medium text-ink">
-                  <span className="h-1.5 w-1.5 shrink-0 bg-red" />
+                  <Rangoli className="h-4 w-4 shrink-0 text-red" />
                   {point}
                 </li>
               ))}

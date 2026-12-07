@@ -26,6 +26,7 @@ import {
   Mail,
   MapPin,
 } from "lucide-react";
+import { applyTranslations } from "../i18n";
 
 /* ---------- Company / branding ---------- */
 export const company = {
@@ -445,3 +446,67 @@ export const footer = {
   ctaText: "Call or WhatsApp for today's rates and delivery to your village.",
   bottomLinks: [],
 };
+
+/* ---------- Small interface words used across the site ---------- */
+export const ui = {
+  language: "Language",
+  askForRates: "Ask for rates",
+  viewDetails: "View details",
+  home: "Home",
+  products: "Products",
+  allProducts: "All products",
+  forDetails: "For details, call or WhatsApp",
+  whatsappUs: "WhatsApp us",
+  callNow: "Call now",
+  callWhatsapp: "Call / WhatsApp",
+  email: "Email",
+  orSendForm: "Or send an enquiry form",
+  aboutProduct: "About {title}",
+  specifications: "Specifications",
+  applications: "Applications",
+  step: "Step",
+  contactInfo: "Contact Information",
+  contactInfoText: "For details, call or WhatsApp us, or send an email.",
+  sendEnquiry: "Send an enquiry",
+  sendEnquiryText: "Fill this in and press the button. WhatsApp opens with your message ready to send.",
+  fieldName: "Full Name",
+  fieldCompany: "Company",
+  fieldPhone: "Phone / WhatsApp number",
+  fieldEmail: "Email Address",
+  fieldProduct: "Product of Interest",
+  selectProduct: "Select a product",
+  other: "Other",
+  fieldMessage: "Message",
+  placeholderName: "Your name",
+  placeholderCompany: "Company name",
+  placeholderPhone: "10-digit mobile number",
+  placeholderMessage: "Size, quantity and where it should be delivered",
+  required: "Fields marked * are required.",
+  rights: "All rights reserved.",
+  photoCredits: "Countryside photos from Unsplash.",
+};
+
+/* ---------- Language ----------
+   Swap in the visitor's chosen language (see src/i18n). */
+applyTranslations({
+  company,
+  navLinks,
+  headerCta,
+  countryside,
+  hero,
+  about,
+  productsSection,
+  products,
+  applicationsSection,
+  applications,
+  whyChooseUsSection,
+  features,
+  supply,
+  quality,
+  gallerySection,
+  gallery,
+  contact,
+  footer,
+  ui,
+});
+contact.productOptions = products.map((p) => p.title);

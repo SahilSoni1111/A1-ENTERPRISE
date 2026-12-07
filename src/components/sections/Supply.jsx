@@ -13,7 +13,6 @@ export default function Supply() {
         {/* Text */}
         <div className="order-2 lg:order-1">
           <SectionHeading
-            index="05"
             eyebrow={supply.eyebrow}
             title={supply.title}
             description={supply.description}
@@ -22,10 +21,10 @@ export default function Supply() {
 
           <dl className="mt-10 border-t border-white/15">
             {supply.capabilities.map((item, i) => (
-              <Reveal key={i} delay={i * 60} className="grid grid-cols-[3rem_1fr] border-b border-white/15 py-5">
-                <span className="font-mono text-xs leading-7 text-yellow">{String(i + 1).padStart(2, "0")}</span>
+              <Reveal key={i} delay={i * 60} className="grid grid-cols-[2rem_1fr] border-b border-white/15 py-5">
+                <span className="mt-2.5 h-2.5 w-2.5 rotate-45 bg-yellow" aria-hidden="true" />
                 <div>
-                  <dt className="font-display text-lg font-bold text-white">{item.title}</dt>
+                  <dt className="font-display text-xl text-white">{item.title}</dt>
                   <dd className="mt-1 text-sm leading-relaxed text-white/60">{item.text}</dd>
                 </div>
               </Reveal>

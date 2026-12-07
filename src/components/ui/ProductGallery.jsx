@@ -111,7 +111,7 @@ export default function ProductGallery({ images = [] }) {
                 {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
               </button>
             )}
-            <span className="font-mono text-xs">
+            <span className="font-medium text-xs">
               {active + 1} / {total}
             </span>
           </span>

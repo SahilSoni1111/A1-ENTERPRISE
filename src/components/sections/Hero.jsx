@@ -3,7 +3,8 @@ import Container from "../ui/Container";
 import Button from "../ui/Button";
 import Reveal from "../ui/Reveal";
 import HeroSlideshow from "../ui/HeroSlideshow";
-import { WarliBand } from "../ui/Folk";
+import { Toran, WarliBand } from "../ui/Folk";
+import { currentLang } from "../../i18n";
 import { hero, products, phones, whatsappLink, countryside } from "../../data/siteContent";
 
 const whatsapp = phones[0] ? whatsappLink(phones[0].number, "Hello A1 Enterprise, I would like to know your rates.") : "#contact";
@@ -22,11 +23,12 @@ export default function Hero() {
           fetchPriority="high"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/70 to-ink/40" />
-      <Container className="relative grid gap-12 py-14 sm:py-20 lg:grid-cols-12 lg:gap-10 lg:py-20">
+        <Toran className="absolute inset-x-0 top-0 z-10" />
+      <Container className="relative grid gap-12 pb-14 pt-20 sm:pb-20 sm:pt-24 lg:grid-cols-12 lg:gap-10 lg:pb-20 lg:pt-24">
         {/* Text */}
         <div className="flex flex-col justify-center lg:col-span-6">
           <Reveal>
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-white/70">
+            <p className=" text-xs font-medium text-white/70">
               <span className="mr-3 inline-block h-2 w-2 rounded-full bg-red align-middle" />
               {hero.eyebrow}
             </p>
@@ -39,7 +41,13 @@ export default function Hero() {
             </Reveal>
           )}
           <Reveal delay={100}>
-            <h1 className="mt-3 text-[2.6rem] font-extrabold leading-[1.02] text-white sm:text-6xl lg:text-[4.1rem]">
+            <h1
+              className={`mt-3 text-white ${
+                currentLang === "en"
+                  ? "text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-[4.1rem]"
+                  : "text-[2rem] sm:text-[2.6rem] lg:text-[2.9rem]"
+              }`}
+            >
               {hero.title}
             </h1>
           </Reveal>
@@ -83,7 +91,7 @@ export default function Hero() {
               <li key={p.id}>
                 <a href={p.href} className="group flex items-center justify-between gap-4 py-5 sm:px-6 sm:first:pl-0">
                   <span>
-                    <span className="block font-display font-bold text-ink group-hover:text-red">{p.title}</span>
+                    <span className="block font-display text-ink group-hover:text-red">{p.title}</span>
                     <span className="mt-0.5 block text-sm text-muted">
                       <span className="font-semibold text-red">{p.details.price.amount}</span> {p.details.price.unit}{" "}
                       {p.details.price.tax}

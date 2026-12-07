@@ -30,12 +30,12 @@ export default function ImagePlaceholder({
       aria-label={`${label} placeholder`}
       className={`relative flex items-center justify-center overflow-hidden ${
         isDark ? "bg-ink-soft text-white/55" : "bg-stone text-ink/45"
-      } ${className}`}
+        } ${className}`}
     >
       <div className="placeholder-stripes absolute inset-0 opacity-[0.07]" />
       <div className="relative flex flex-col items-center gap-1 px-4 text-center">
-        <span className="font-mono text-[11px] uppercase tracking-[0.14em]">{label}</span>
-        {hint && <span className="font-mono text-[10px] opacity-70">{hint}</span>}
+        <span className="font-medium text-xs">{label}</span>
+        {hint && <span className="font-medium text-xs opacity-70">{hint}</span>}
       </div>
     </div>
   );

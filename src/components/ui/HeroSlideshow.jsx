@@ -34,9 +34,9 @@ export default function HeroSlideshow({ slides }) {
             alt={i === active ? s.alt : ""}
             aria-hidden={i !== active}
             loading={i === 0 ? "eager" : "lazy"}
-            className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] ease-out motion-reduce:transition-none ${
-              i === active ? "scale-110 opacity-100 duration-[6000ms]" : "scale-100 opacity-0 duration-700"
-            }`}
+            className={`absolute inset-0 h-full w-full object-cover ${i === active ? "scale-110 opacity-100" : "scale-100 opacity-0"}`}
+            // Quick crossfade, slow zoom while the photo is showing
+            style={{ transition: i === active ? "opacity 700ms ease-out, transform 6000ms ease-out" : "opacity 700ms ease-out, transform 700ms" }}
           />
         ))}
         {/* Darken the bottom so the caption sits on the photo like the rest of the hero */}
@@ -47,8 +47,8 @@ export default function HeroSlideshow({ slides }) {
           className="group absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6"
         >
           <span key={active} className="animate-[hero-caption_600ms_ease-out]">
-            <span className="block font-display text-lg font-bold text-white sm:text-xl">{slide.title}</span>
-            <span className="mt-1 block font-mono text-xs uppercase tracking-[0.1em] text-yellow">{slide.text}</span>
+            <span className="block font-display text-lg text-white sm:text-xl">{slide.title}</span>
+            <span className="mt-1 block font-medium text-xs text-yellow">{slide.text}</span>
           </span>
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 text-white transition-colors group-hover:border-red group-hover:bg-red">
             <ArrowRight className="h-4 w-4" />
