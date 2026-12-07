@@ -72,6 +72,12 @@
   transform: none;
 }
 
+/* Product slideshow countdown bar (components/ui/ProductGallery.jsx) */
+@keyframes gallery-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
 .placeholder-stripes {
   background-image: repeating-linear-gradient(135deg, currentColor 0 1px, transparent 1px 12px);
 }

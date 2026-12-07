@@ -70,10 +70,22 @@ export default function Footer() {
         <div className="lg:col-span-3">
           <FooterHeading>{footer.contactTitle}</FooterHeading>
           <ul className="mt-5 space-y-3.5">
-            {contact.details.map(({ icon: Icon, label, value }) => (
+            {contact.details.map(({ icon: Icon, label, entries }) => (
               <li key={label} className="flex items-start gap-3 text-white/75">
                 {Icon && <Icon className="mt-0.5 h-4 w-4 shrink-0 text-white/40" />}
-                <span>{value}</span>
+                <span className="min-w-0 space-y-1">
+                  {entries.map(({ text, href }) =>
+                    href ? (
+                      <a key={text} href={href} className={`block break-all ${linkClass}`}>
+                        {text}
+                      </a>
+                    ) : (
+                      <span key={text} className="block">
+                        {text}
+                      </span>
+                    )
+                  )}
+                </span>
               </li>
             ))}
           </ul>

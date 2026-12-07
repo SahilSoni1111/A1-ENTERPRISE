@@ -237,16 +237,32 @@ export const gallery = Array.from({ length: 8 }, (_, i) => ({
 }));
 
 /* ---------- Contact ---------- */
+/* Phone numbers take calls and WhatsApp. `number` is in international format. */
+export const phones = [
+  { display: "+91 79722 68196", number: "+917972268196" },
+  { display: "+91 79723 45360", number: "+917972345360" },
+];
+
+export const emails = ["a1enterprisenagpur@gmail.com", "nitinsoni@a1enterprise.org"];
+
+export const whatsappLink = (number, text = "") =>
+  `https://wa.me/${number.replace(/\D/g, "")}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+
 export const contact = {
   eyebrow: "Contact Us",
   title: "Contact Section Heading",
   description: "Short introduction placeholder inviting visitors to send an inquiry.",
-  // Replace each value with your real details.
+  // Each row lists one or more entries: { text, href }.
+  // Phone numbers are built from `phones` and emails from `emails` below.
   details: [
-    { icon: MapPin, label: "Address", value: "Your address here", href: "" },
-    { icon: Phone, label: "Phone", value: "Your phone number", href: "" },
-    { icon: Mail, label: "Email", value: "nitinsoni@a1enterprise.org", href: "mailto:nitinsoni@a1enterprise.org" },
-    { icon: Clock, label: "Working Hours", value: "Your working hours", href: "" },
+    { icon: MapPin, label: "Address", entries: [{ text: "Your address here" }] },
+    {
+      icon: Phone,
+      label: "Call / WhatsApp",
+      entries: phones.map((p) => ({ text: p.display, href: `tel:${p.number}`, whatsapp: whatsappLink(p.number) })),
+    },
+    { icon: Mail, label: "Email", entries: emails.map((e) => ({ text: e, href: `mailto:${e}` })) },
+    { icon: Clock, label: "Working Hours", entries: [{ text: "Your working hours" }] },
   ],
   // Options for the "Product of interest" dropdown.
   productOptions: products.map((p) => p.title),

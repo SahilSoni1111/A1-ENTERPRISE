@@ -1,21 +1,16 @@
-import { useState } from "react";
-import { ArrowLeft, ArrowRight, Mail, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, Mail, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 import Container from "../ui/Container";
 import Button from "../ui/Button";
-import { contact } from "../../data/siteContent";
-
-const email = contact.details.find((d) => d.label === "Email")?.value;
+import ProductGallery from "../ui/ProductGallery";
+import { emails, phones, whatsappLink } from "../../data/siteContent";
 
 /** Full page for one product. Rendered at #/products/<slug>. */
 export default function ProductDetail({ product }) {
   const { title, category, details } = product;
   const { summary, price, specs = [], applications = [], alsoAvailable, gallery = [] } = details;
-  const [active, setActive] = useState(0);
-  const current = gallery[active];
 
-  const mailto = email
-    ? `mailto:${email}?subject=${encodeURIComponent(`Enquiry: ${title}`)}`
-    : "#contact";
+  const enquiry = `Hello A1 Enterprise, I would like details about ${title}.`;
+  const [mainPhone] = phones;
 
   return (
     <article className="pt-[4.75rem]">
@@ -43,37 +38,7 @@ export default function ProductDetail({ product }) {
       <Container className="grid gap-10 py-12 lg:grid-cols-12 lg:gap-14 lg:py-16">
         {/* Gallery */}
         <div className="lg:col-span-7">
-          {current && (
-            <figure>
-              <div className="aspect-[16/10] bg-ink">
-                <img src={current.src} alt={current.alt} className="h-full w-full object-contain" />
-              </div>
-              <figcaption className="mt-3 flex items-center justify-between gap-4 text-sm text-muted">
-                <span>{current.alt}</span>
-                <span className="font-mono text-xs">
-                  {active + 1} / {gallery.length}
-                </span>
-              </figcaption>
-            </figure>
-          )}
-          {gallery.length > 1 && (
-            <div className="mt-4 grid grid-cols-4 gap-3">
-              {gallery.map((img, i) => (
-                <button
-                  key={img.src}
-                  type="button"
-                  onClick={() => setActive(i)}
-                  aria-label={`Show photo ${i + 1}`}
-                  aria-current={i === active}
-                  className={`aspect-[4/3] overflow-hidden border-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue ${
-                    i === active ? "border-red" : "border-transparent hover:border-ink/40"
-                  }`}
-                >
-                  <img src={img.src} alt="" loading="lazy" className="h-full w-full object-cover" />
-                </button>
-              ))}
-            </div>
-          )}
+          <ProductGallery images={gallery} />
         </div>
 
         {/* Summary */}
@@ -99,18 +64,54 @@ export default function ProductDetail({ product }) {
             5-year warranty · Test certificate · Installation available
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button href="#contact" size="lg" icon={ArrowRight}>
-              Send an enquiry
-            </Button>
-            {email && (
-              <Button href={mailto} size="lg" variant="outline">
-                <Mail className="h-4 w-4" />
-                Email us
-              </Button>
+          {/* Enquiry */}
+          <div className="mt-8">
+            <p className="font-semibold text-ink">For details, call or WhatsApp</p>
+            {mainPhone && (
+              <div className="mt-3 flex flex-col gap-3 sm:flex-row">
+                <Button href={whatsappLink(mainPhone.number, enquiry)} target="_blank" rel="noopener noreferrer" size="lg">
+                  <MessageCircle className="h-4 w-4" />
+                  WhatsApp us
+                </Button>
+                <Button href={`tel:${mainPhone.number}`} size="lg" variant="outline">
+                  <Phone className="h-4 w-4" />
+                  Call now
+                </Button>
+              </div>
             )}
+
+            <dl className="mt-5 grid gap-3 border-t border-line pt-5 text-sm sm:grid-cols-2">
+              <div>
+                <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">Call / WhatsApp</dt>
+                {phones.map((p) => (
+                  <dd key={p.number} className="mt-1">
+                    <a href={`tel:${p.number}`} className="font-medium text-ink hover:text-red">
+                      {p.display}
+                    </a>
+                  </dd>
+                ))}
+              </div>
+              <div className="min-w-0">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">Email</dt>
+                {emails.map((e) => (
+                  <dd key={e} className="mt-1">
+                    <a
+                      href={`mailto:${e}?subject=${encodeURIComponent(`Enquiry: ${title}`)}`}
+                      className="inline-flex items-center gap-1.5 break-all font-medium text-ink hover:text-red"
+                    >
+                      <Mail className="h-3.5 w-3.5 shrink-0 text-muted" />
+                      {e}
+                    </a>
+                  </dd>
+                ))}
+              </div>
+            </dl>
+
+            <a href="#contact" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-red hover:underline">
+              Or send an enquiry form
+              <ArrowRight className="h-4 w-4" />
+            </a>
           </div>
-          {email && <p className="mt-3 text-sm text-muted">{email}</p>}
         </div>
       </Container>
 

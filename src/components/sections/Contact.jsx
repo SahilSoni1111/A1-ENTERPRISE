@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CheckCircle2, ChevronDown } from "lucide-react";
+import { CheckCircle2, ChevronDown, MessageCircle } from "lucide-react";
 import Container from "../ui/Container";
 import Reveal from "../ui/Reveal";
 import SectionHeading from "../ui/SectionHeading";
@@ -40,30 +40,40 @@ export default function Contact() {
           {/* Contact details */}
           <Reveal className="flex flex-col bg-ink p-7 text-white sm:p-10 lg:col-span-2">
             <h3 className="text-2xl font-bold">Contact Information</h3>
-            <p className="mt-2 text-white/60">Short supporting text placeholder.</p>
+            <p className="mt-2 text-white/60">For details, call or WhatsApp us, or send an email.</p>
             <ul className="mt-8 border-t border-white/15">
-              {contact.details.map(({ icon: Icon, label, value, href }) => {
-                const content = (
-                  <>
-                    {Icon && <Icon className="mt-0.5 h-5 w-5 shrink-0 text-yellow" strokeWidth={1.75} />}
-                    <span>
-                      <span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-white/50">{label}</span>
-                      <span className="mt-1 block font-medium text-white">{value}</span>
-                    </span>
-                  </>
-                );
-                return (
-                  <li key={label} className="border-b border-white/15 py-4">
-                    {href ? (
-                      <a href={href} className="flex items-start gap-4 hover:underline">
-                        {content}
-                      </a>
-                    ) : (
-                      <div className="flex items-start gap-4">{content}</div>
-                    )}
-                  </li>
-                );
-              })}
+              {contact.details.map(({ icon: Icon, label, entries }) => (
+                <li key={label} className="flex items-start gap-4 border-b border-white/15 py-4">
+                  {Icon && <Icon className="mt-0.5 h-5 w-5 shrink-0 text-yellow" strokeWidth={1.75} />}
+                  <div className="min-w-0">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/50">{label}</p>
+                    <ul className="mt-1 space-y-1.5">
+                      {entries.map(({ text, href, whatsapp }) => (
+                        <li key={text} className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                          {href ? (
+                            <a href={href} className="break-all font-medium text-white hover:underline">
+                              {text}
+                            </a>
+                          ) : (
+                            <span className="font-medium text-white">{text}</span>
+                          )}
+                          {whatsapp && (
+                            <a
+                              href={whatsapp}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 rounded-[3px] border border-white/25 px-2 py-0.5 text-xs font-semibold text-white transition-colors hover:border-yellow hover:text-yellow"
+                            >
+                              <MessageCircle className="h-3.5 w-3.5" />
+                              WhatsApp
+                            </a>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </li>
+              ))}
             </ul>
             <ImagePlaceholder
               src={contact.mapImage}
