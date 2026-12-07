@@ -34,14 +34,18 @@ export const currentLang = readLang();
 if (typeof document !== "undefined") document.documentElement.lang = currentLang;
 
 export function setLang(code) {
+  const url = new URL(window.location.href);
   try {
     window.localStorage.setItem(KEY, code);
+    url.searchParams.delete("lang");
   } catch {
-    /* private mode: the URL param below still works */
+    // Storage blocked (private mode): carry the choice in the URL instead
+    url.searchParams.set("lang", code);
   }
-  const url = new URL(window.location.href);
-  url.searchParams.delete("lang");
-  window.location.replace(url.toString());
+  // location.replace() to the same URL with a #hash only scrolls, it does
+  // not reload, so reload explicitly when the address is unchanged.
+  if (url.href === window.location.href) window.location.reload();
+  else window.location.replace(url.href);
 }
 
 /* Copy text from `src` onto `target` in place. Arrays merge item by item. */
