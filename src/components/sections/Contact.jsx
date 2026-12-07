@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Send, CheckCircle2, ChevronDown } from "lucide-react";
+import { CheckCircle2, ChevronDown } from "lucide-react";
 import Container from "../ui/Container";
 import Reveal from "../ui/Reveal";
 import SectionHeading from "../ui/SectionHeading";
@@ -7,14 +7,14 @@ import ImagePlaceholder from "../ui/ImagePlaceholder";
 import { contact } from "../../data/siteContent";
 
 const inputClass =
-  "w-full rounded-lg border border-navy/10 bg-mist px-4 py-3 text-navy placeholder:text-navy/40 transition-colors focus:border-royal focus:bg-white focus:outline-none focus:ring-4 focus:ring-royal/10";
+  "w-full rounded-[3px] border border-line bg-white px-4 py-3 text-ink placeholder:text-ink/35 transition-colors focus:border-blue focus:outline-none focus:ring-2 focus:ring-blue/15";
 
 function Field({ label, id, required, children }) {
   return (
     <label htmlFor={id} className="block">
-      <span className="mb-2 block text-sm font-semibold text-navy">
+      <span className="mb-2 block text-sm font-medium text-ink">
         {label}
-        {required && <span className="text-royal"> *</span>}
+        {required && <span className="text-red"> *</span>}
       </span>
       {children}
     </label>
@@ -32,65 +32,59 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative py-20 sm:py-24 lg:py-32">
+    <section id="contact" className="py-20 sm:py-24 lg:py-28">
       <Container>
-        <SectionHeading eyebrow={contact.eyebrow} title={contact.title} description={contact.description} />
+        <SectionHeading index="08" eyebrow={contact.eyebrow} title={contact.title} description={contact.description} />
 
-        <div className="mt-14 grid gap-8 lg:grid-cols-5 lg:gap-10">
+        <div className="mt-12 grid border border-line lg:grid-cols-5">
           {/* Contact details */}
-          <Reveal className="relative flex flex-col overflow-hidden rounded-3xl bg-navy p-7 text-white sm:p-10 lg:col-span-2">
-            <div className="bg-grid-dark absolute inset-0 opacity-60" />
-            <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-royal/30 blur-[90px]" />
-            <div className="relative">
-              <h3 className="text-2xl font-bold">Contact Information</h3>
-              <p className="mt-2 text-white/60">Short supporting text placeholder.</p>
-              <ul className="mt-8 space-y-6">
-                {contact.details.map(({ icon: Icon, label, value, href }) => {
-                  const content = (
-                    <>
-                      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white/10 text-sky ring-1 ring-white/10">
-                        {Icon && <Icon className="h-5 w-5" />}
-                      </span>
-                      <span>
-                        <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-white/50">{label}</span>
-                        <span className="mt-1 block font-medium text-white">{value}</span>
-                      </span>
-                    </>
-                  );
-                  return (
-                    <li key={label}>
-                      {href ? (
-                        <a href={href} className="flex items-start gap-4 hover:text-sky">
-                          {content}
-                        </a>
-                      ) : (
-                        <div className="flex items-start gap-4">{content}</div>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
+          <Reveal className="flex flex-col bg-ink p-7 text-white sm:p-10 lg:col-span-2">
+            <h3 className="text-2xl font-bold">Contact Information</h3>
+            <p className="mt-2 text-white/60">Short supporting text placeholder.</p>
+            <ul className="mt-8 border-t border-white/15">
+              {contact.details.map(({ icon: Icon, label, value, href }) => {
+                const content = (
+                  <>
+                    {Icon && <Icon className="mt-0.5 h-5 w-5 shrink-0 text-yellow" strokeWidth={1.75} />}
+                    <span>
+                      <span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-white/50">{label}</span>
+                      <span className="mt-1 block font-medium text-white">{value}</span>
+                    </span>
+                  </>
+                );
+                return (
+                  <li key={label} className="border-b border-white/15 py-4">
+                    {href ? (
+                      <a href={href} className="flex items-start gap-4 hover:underline">
+                        {content}
+                      </a>
+                    ) : (
+                      <div className="flex items-start gap-4">{content}</div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
             <ImagePlaceholder
               src={contact.mapImage}
               label="Map / Location"
               hint="Replace with image or embedded map"
               variant="dark"
-              className="relative mt-10 aspect-[16/9] rounded-2xl ring-1 ring-white/10 lg:mt-auto"
+              className="mt-10 aspect-[16/9] lg:mt-auto"
             />
           </Reveal>
 
           {/* Inquiry form */}
-          <Reveal
-            delay={100}
-            className="rounded-3xl border border-navy/5 bg-white p-7 shadow-[var(--shadow-card-hover)] sm:p-10 lg:col-span-3"
-          >
-            <h3 className="text-2xl font-bold text-navy">Send an Inquiry</h3>
-            <p className="mt-2 text-navy/60">Form introduction placeholder.</p>
+          <Reveal delay={80} className="bg-paper p-7 sm:p-10 lg:col-span-3">
+            <h3 className="text-2xl font-bold text-ink">Send an Inquiry</h3>
+            <p className="mt-2 text-muted">Form introduction placeholder.</p>
 
             {submitted && (
-              <div className="mt-6 flex items-start gap-3 rounded-lg border border-royal/20 bg-sky p-4 text-sm text-corporate" role="status">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" />
+              <div
+                className="mt-6 flex items-start gap-3 border-l-4 border-blue bg-white p-4 text-sm text-ink"
+                role="status"
+              >
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-blue" />
                 {contact.successMessage}
               </div>
             )}
@@ -122,7 +116,7 @@ export default function Contact() {
                       ))}
                       <option value="other">Other</option>
                     </select>
-                    <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 text-navy/40" />
+                    <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 text-ink/40" />
                   </div>
                 </Field>
               </div>
@@ -139,13 +133,12 @@ export default function Contact() {
                 </Field>
               </div>
               <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-xs text-navy/50">Fields marked * are required.</p>
+                <p className="text-xs text-muted">Fields marked * are required.</p>
                 <button
                   type="submit"
-                  className="group inline-flex items-center justify-center gap-2 rounded-lg bg-royal px-7 py-3.5 font-semibold text-white shadow-lg shadow-royal/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-corporate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal focus-visible:ring-offset-2"
+                  className="inline-flex items-center justify-center gap-2 rounded-[3px] bg-red px-7 py-3.5 font-semibold text-white transition-colors hover:bg-red-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2"
                 >
                   {contact.submitLabel}
-                  <Send className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </button>
               </div>
             </form>

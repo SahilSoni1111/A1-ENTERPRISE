@@ -8,14 +8,14 @@ import { products, productsSection } from "../../data/siteContent";
 
 export default function Products() {
   return (
-    <section id="products" className="relative bg-mist py-20 sm:py-24 lg:py-32">
+    <section id="products" className="bg-paper py-20 sm:py-24 lg:py-28">
       <Container>
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading
+            index="02"
             eyebrow={productsSection.eyebrow}
             title={productsSection.title}
             description={productsSection.description}
-            align="left"
           />
           <Reveal className="shrink-0">
             <Button href={productsSection.cta.href} variant="outline" icon={ArrowRight}>
@@ -24,10 +24,10 @@ export default function Products() {
           </Reveal>
         </div>
 
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {products.map((product, i) => (
-            <Reveal key={product.id} delay={(i % 3) * 100} className="h-full">
-              <ProductCard product={product} />
+            <Reveal key={product.id} delay={(i % 3) * 60} className="h-full">
+              <ProductCard product={product} index={i} />
             </Reveal>
           ))}
         </div>

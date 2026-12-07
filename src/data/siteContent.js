@@ -33,10 +33,13 @@ import {
 /* ---------- Company / branding ---------- */
 export const company = {
   name: "A1 ENTERPRISE",
-  // Set to "/images/logo.png" (or .svg) once you add your logo.
-  logo: "",
+  // Round logo with transparent corners (public/images/logo.png).
+  logo: "/images/logo.png",
   // Optional: a light/white version of the logo for dark backgrounds.
   logoOnDark: "",
+  // Text shown next to the logo in the header/footer.
+  wordmark: "A1 Enterprise",
+  wordmarkSub: "Manufacturer",
   shortDescription: "Short company description placeholder. Replace with one or two lines about your business.",
 };
 

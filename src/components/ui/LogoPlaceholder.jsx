@@ -1,28 +1,37 @@
 import { company } from "../../data/siteContent";
 
 /**
- * Logo slot. Shows your logo once `company.logo` is set in siteContent.js,
- * otherwise a clearly marked empty box.
- * variant: "light" (on white backgrounds) | "dark" (on navy backgrounds)
+ * Brand lock-up: round logo + company name.
+ * variant: "light" (on white backgrounds) | "dark" (on ink backgrounds)
+ * Set `showName={false}` to show the logo mark only.
  */
-export default function LogoPlaceholder({ variant = "light", className = "" }) {
-  const src = variant === "dark" ? company.logoOnDark || company.logo : company.logo;
-
-  if (src) {
-    return <img src={src} alt={`${company.name} logo`} className={`h-10 w-auto sm:h-12 ${className}`} />;
-  }
-
-  const styles =
-    variant === "dark"
-      ? "border-white/40 text-white/80 bg-white/5"
-      : "border-corporate/40 text-corporate bg-sky/60";
+export default function LogoPlaceholder({ variant = "light", showName = true, className = "" }) {
+  const dark = variant === "dark";
+  const src = dark ? company.logoOnDark || company.logo : company.logo;
 
   return (
-    <div
-      className={`flex h-11 w-36 items-center justify-center rounded-lg border-2 border-dashed text-[11px] font-semibold uppercase tracking-[0.2em] sm:h-12 sm:w-44 ${styles} ${className}`}
-      aria-label="Logo placeholder"
-    >
-      Your Logo
-    </div>
+    <span className={`inline-flex items-center gap-3 ${className}`}>
+      {src ? (
+        <img src={src} alt={`${company.name} logo`} className="h-11 w-11 shrink-0 sm:h-12 sm:w-12" />
+      ) : (
+        <span className="grid h-11 w-11 place-items-center rounded-full border-2 border-dashed border-current text-[10px] font-semibold">
+          LOGO
+        </span>
+      )}
+      {showName && (
+        <span className="leading-none">
+          <span className={`block font-display text-lg font-extrabold tracking-tight ${dark ? "text-white" : "text-ink"}`}>
+            {company.wordmark}
+          </span>
+          <span
+            className={`mt-1 block font-mono text-[10px] uppercase tracking-[0.22em] ${
+              dark ? "text-white/55" : "text-muted"
+            }`}
+          >
+            {company.wordmarkSub}
+          </span>
+        </span>
+      )}
+    </span>
   );
 }

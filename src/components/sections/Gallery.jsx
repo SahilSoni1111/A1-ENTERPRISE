@@ -41,29 +41,23 @@ export default function Gallery() {
   }, [active, close, prev, next]);
 
   return (
-    <section id="gallery" className="bg-mist py-20 sm:py-24 lg:py-32">
+    <section id="gallery" className="bg-paper py-20 sm:py-24 lg:py-28">
       <Container>
-        <SectionHeading eyebrow={gallerySection.eyebrow} title={gallerySection.title} description={gallerySection.description} />
+        <SectionHeading index="07" eyebrow={gallerySection.eyebrow} title={gallerySection.title} description={gallerySection.description} />
 
-        <div className="mt-14 grid auto-rows-[12rem] grid-cols-2 gap-3 sm:auto-rows-[14rem] sm:gap-4 lg:grid-cols-4 lg:auto-rows-[13rem]">
+        <div className="mt-12 grid auto-rows-[12rem] grid-cols-2 gap-3 sm:auto-rows-[14rem] lg:grid-cols-4 lg:auto-rows-[13rem]">
           {gallery.map((item, i) => (
-            <Reveal key={item.id} delay={(i % 4) * 80} className={`${mobileSpan(i, total)} ${pattern[i % pattern.length]}`}>
+            <Reveal key={item.id} delay={(i % 4) * 50} className={`${mobileSpan(i, total)} ${pattern[i % pattern.length]}`}>
               <button
                 type="button"
                 onClick={() => setActive(i)}
-                className="group relative block h-full w-full overflow-hidden rounded-2xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal"
+                className="group relative block h-full w-full overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2"
                 aria-label={`Open ${item.title}`}
               >
-                <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-105">
-                  <ImagePlaceholder src={item.image} alt={item.title} label="Gallery Image" className="h-full w-full" />
-                </div>
-                <div className="absolute inset-0 flex items-end bg-gradient-to-t from-navy/85 via-navy/10 to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                  <div className="flex w-full items-center justify-between gap-3">
-                    <p className="font-display font-bold text-white">{item.title}</p>
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/15 text-white backdrop-blur">
-                      <Maximize2 className="h-4 w-4" />
-                    </span>
-                  </div>
+                <ImagePlaceholder src={item.image} alt={item.title} label="Gallery Image" className="h-full w-full" />
+                <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-ink px-4 py-3 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+                  <p className="truncate text-sm font-semibold text-white">{item.title}</p>
+                  <Maximize2 className="h-4 w-4 shrink-0 text-yellow" />
                 </div>
               </button>
             </Reveal>
@@ -74,7 +68,7 @@ export default function Gallery() {
       {/* Lightbox */}
       {active !== null && (
         <div
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-navy-deep/95 p-4 backdrop-blur-sm sm:p-10"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/95 p-4 sm:p-10"
           role="dialog"
           aria-modal="true"
           aria-label={gallery[active].title}
@@ -84,7 +78,7 @@ export default function Gallery() {
             type="button"
             onClick={close}
             aria-label="Close"
-            className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20"
+            className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-[3px] bg-white/10 text-white hover:bg-white/20"
           >
             <X className="h-5 w-5" />
           </button>
@@ -95,7 +89,7 @@ export default function Gallery() {
               prev();
             }}
             aria-label="Previous image"
-            className="absolute left-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20 sm:left-6"
+            className="absolute left-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-[3px] bg-white/10 text-white hover:bg-white/20 sm:left-6"
           >
             <ChevronLeft className="h-6 w-6" />
           </button>
@@ -106,7 +100,7 @@ export default function Gallery() {
               next();
             }}
             aria-label="Next image"
-            className="absolute right-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20 sm:right-6"
+            className="absolute right-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-[3px] bg-white/10 text-white hover:bg-white/20 sm:right-6"
           >
             <ChevronRight className="h-6 w-6" />
           </button>
@@ -116,14 +110,14 @@ export default function Gallery() {
               <img
                 src={gallery[active].image}
                 alt={gallery[active].title}
-                className="max-h-[75vh] w-full rounded-2xl object-contain"
+                className="max-h-[75vh] w-full object-contain"
               />
             ) : (
-              <ImagePlaceholder label="Gallery Image" variant="dark" className="aspect-[16/10] w-full rounded-2xl" />
+              <ImagePlaceholder label="Gallery Image" variant="dark" className="aspect-[16/10] w-full" />
             )}
             <figcaption className="mt-4 flex items-center justify-between text-white">
               <span className="font-display font-bold">{gallery[active].title}</span>
-              <span className="text-sm text-white/60">
+              <span className="font-mono text-xs text-white/60">
                 {active + 1} / {total}
               </span>
             </figcaption>

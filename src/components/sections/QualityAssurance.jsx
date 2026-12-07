@@ -5,66 +5,46 @@ import ImagePlaceholder from "../ui/ImagePlaceholder";
 import { quality } from "../../data/siteContent";
 
 export default function QualityAssurance() {
-  const CertIcon = quality.certIcon;
-
   return (
-    <section id="quality" className="py-20 sm:py-24 lg:py-32">
+    <section id="quality" className="py-20 sm:py-24 lg:py-28">
       <Container>
-        <SectionHeading eyebrow={quality.eyebrow} title={quality.title} description={quality.description} />
+        <SectionHeading index="06" eyebrow={quality.eyebrow} title={quality.title} description={quality.description} />
 
         {/* Testing process */}
-        <div className="relative mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="absolute left-[12.5%] right-[12.5%] top-10 hidden h-px bg-gradient-to-r from-transparent via-royal/40 to-transparent lg:block" />
+        <ol className="mt-12 grid border-t-2 border-ink sm:grid-cols-2 lg:grid-cols-4">
           {quality.steps.map(({ icon: Icon, title, text }, i) => (
-            <Reveal key={i} delay={i * 100} className="relative text-center">
-              <span className="relative mx-auto grid h-20 w-20 place-items-center rounded-full border border-sky bg-white text-royal shadow-[var(--shadow-card)]">
-                {Icon && <Icon className="h-8 w-8" strokeWidth={1.6} />}
-                <span className="absolute -right-1 -top-1 grid h-7 w-7 place-items-center rounded-full bg-royal text-xs font-bold text-white ring-4 ring-white">
-                  {i + 1}
-                </span>
-              </span>
-              <h3 className="mt-6 text-lg font-bold text-navy">{title}</h3>
-              <p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-navy/60">{text}</p>
+            <Reveal
+              as="li"
+              key={i}
+              delay={i * 60}
+              className="border-b border-line py-7 sm:pr-6 lg:border-b-0 lg:border-r lg:px-6 lg:first:pl-0 lg:last:border-r-0"
+            >
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-xs text-red">Step {String(i + 1).padStart(2, "0")}</span>
+                {Icon && <Icon className="h-5 w-5 text-blue" strokeWidth={1.6} />}
+              </div>
+              <h3 className="mt-5 text-lg font-bold text-ink">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
             </Reveal>
           ))}
-        </div>
+        </ol>
 
         {/* Lab image + certifications */}
-        <div className="mt-20 grid items-stretch gap-8 lg:grid-cols-5">
+        <div className="mt-16 grid items-stretch gap-5 lg:grid-cols-5">
           <Reveal className="lg:col-span-2">
-            <ImagePlaceholder
-              src={quality.labImage}
-              label="Testing / Lab Image"
-              hint="Recommended 1000 × 1000"
-              className="h-full min-h-72 rounded-2xl"
-            />
+            <ImagePlaceholder src={quality.labImage} label="Testing / Lab Image" hint="1000 × 1000" className="h-full min-h-72" />
           </Reveal>
 
-          <Reveal delay={100} className="rounded-2xl border border-navy/5 bg-mist p-6 sm:p-10 lg:col-span-3">
-            <div className="flex items-center gap-4">
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-navy text-white">
-                {CertIcon && <CertIcon className="h-6 w-6" />}
-              </span>
-              <div>
-                <h3 className="text-2xl font-bold text-navy">{quality.certificationsTitle}</h3>
-                <p className="text-sm text-navy/60">{quality.certificationsDescription}</p>
-              </div>
-            </div>
+          <Reveal delay={80} className="border border-line bg-paper p-6 sm:p-8 lg:col-span-3">
+            <h3 className="text-2xl font-bold text-ink">{quality.certificationsTitle}</h3>
+            <p className="mt-1 text-sm text-muted">{quality.certificationsDescription}</p>
 
-            <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {quality.certifications.map((cert, i) => (
-                <div
-                  key={i}
-                  className="group flex flex-col items-center rounded-xl border border-dashed border-corporate/25 bg-white p-4 text-center transition-all duration-300 hover:border-royal hover:shadow-[var(--shadow-card)]"
-                >
-                  <ImagePlaceholder
-                    src={cert.image}
-                    alt={cert.name}
-                    label="Certificate"
-                    className="aspect-[3/4] w-full rounded-lg"
-                  />
-                  <p className="mt-3 text-sm font-semibold text-navy">{cert.name}</p>
-                </div>
+                <figure key={i} className="border border-line bg-white p-3">
+                  <ImagePlaceholder src={cert.image} alt={cert.name} label="Certificate" className="aspect-[3/4] w-full" />
+                  <figcaption className="mt-3 text-center text-sm font-medium text-ink">{cert.name}</figcaption>
+                </figure>
               ))}
             </div>
           </Reveal>

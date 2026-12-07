@@ -1,37 +1,46 @@
 import Reveal from "./Reveal";
 
 /**
- * Standard section intro: eyebrow, title and description.
- * align: "left" | "center"   tone: "light" (white bg) | "dark" (navy bg)
+ * Section intro: small label, title and description.
+ * align: "left" | "center"   tone: "light" (white bg) | "dark" (ink bg)
+ * `index` (optional) prints a section number before the label, e.g. "02".
  */
-export default function SectionHeading({ eyebrow, title, description, align = "center", tone = "light", className = "" }) {
+export default function SectionHeading({
+  eyebrow,
+  index,
+  title,
+  description,
+  align = "left",
+  tone = "light",
+  className = "",
+}) {
   const centered = align === "center";
   const dark = tone === "dark";
 
   return (
     <Reveal className={`${centered ? "mx-auto text-center" : ""} max-w-2xl ${className}`}>
       {eyebrow && (
-        <span
-          className={`inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] ${
-            dark ? "text-sky/80" : "text-royal"
-          }`}
+        <p
+          className={`flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.16em] ${
+            centered ? "justify-center" : ""
+          } ${dark ? "text-white/60" : "text-muted"}`}
         >
-          <span className={`h-px w-8 ${dark ? "bg-sky/50" : "bg-royal"}`} />
+          {index && <span className="text-red">{index}</span>}
+          {index && <span className={`h-px w-6 ${dark ? "bg-white/30" : "bg-ink/25"}`} />}
           {eyebrow}
-          {centered && <span className={`h-px w-8 ${dark ? "bg-sky/50" : "bg-royal"}`} />}
-        </span>
+        </p>
       )}
       {title && (
         <h2
-          className={`mt-4 text-3xl font-extrabold leading-tight sm:text-4xl lg:text-[2.75rem] ${
-            dark ? "text-white" : "text-navy"
+          className={`mt-4 text-3xl font-extrabold leading-[1.1] sm:text-4xl lg:text-[2.6rem] ${
+            dark ? "text-white" : "text-ink"
           }`}
         >
           {title}
         </h2>
       )}
       {description && (
-        <p className={`mt-4 text-base leading-relaxed sm:text-lg ${dark ? "text-white/70" : "text-navy/65"}`}>
+        <p className={`mt-4 text-base leading-relaxed sm:text-lg ${dark ? "text-white/65" : "text-muted"}`}>
           {description}
         </p>
       )}

@@ -1,22 +1,32 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Brand theme — change colours/fonts here and they update everywhere.
-   Usage in classes: bg-navy, text-royal, border-sky, bg-mist, etc.
+   A1 ENTERPRISE — brand theme
+   Colours are taken from the logo: red disc, yellow ring, blue ring.
+   Change values here and they update everywhere.
+
+   Usage in classes:
+     bg-ink, text-red, border-line, bg-paper, text-blue, bg-yellow …
 ------------------------------------------------------------------- */
 @theme {
-  --color-navy: #102f50;
-  --color-navy-deep: #0b2340;
-  --color-corporate: #155fa0;
-  --color-royal: #2478c5;
-  --color-sky: #eaf3fb;
-  --color-mist: #f5f7fa;
+  /* Logo colours */
+  --color-red: #d2343b;        /* logo disc — primary action colour */
+  --color-red-dark: #b0262c;
+  --color-yellow: #e5c614;     /* logo inner ring — accents only */
+  --color-blue: #2f5f8f;       /* logo outer ring, deepened for text contrast */
+  --color-blue-light: #4f7aa3; /* logo outer ring as printed */
 
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Manrope", "Inter", ui-sans-serif, sans-serif;
+  /* Neutrals */
+  --color-ink: #14202e;        /* text + dark sections */
+  --color-ink-soft: #1d2b3b;   /* raised surfaces on dark */
+  --color-paper: #f5f3ee;      /* warm off-white section background */
+  --color-line: #e2ddd2;       /* hairlines on light backgrounds */
+  --color-stone: #e9e5dc;      /* empty image slots */
+  --color-muted: #5b6573;      /* secondary text */
 
-  --shadow-card: 0 1px 2px rgba(16, 47, 80, 0.04), 0 12px 32px -12px rgba(16, 47, 80, 0.14);
-  --shadow-card-hover: 0 2px 4px rgba(16, 47, 80, 0.05), 0 24px 48px -16px rgba(16, 47, 80, 0.24);
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo", "IBM Plex Sans", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
 @layer base {
@@ -24,43 +34,45 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-white font-sans text-navy antialiased;
+    @apply bg-white font-sans text-ink antialiased;
     overflow-x: clip;
   }
   section[id] {
     scroll-margin-top: 5rem;
   }
   h1, h2, h3, h4 {
-    @apply font-display tracking-tight;
+    @apply font-display;
+    letter-spacing: -0.015em;
+  }
+  ::selection {
+    background: var(--color-yellow);
+    color: var(--color-ink);
   }
 }
 
-/* Subtle scroll-reveal animation (see components/ui/Reveal.jsx) */
+/* The three logo rings as a flat band. Used sparingly as a brand mark. */
+.brand-band {
+  background: linear-gradient(
+    to right,
+    var(--color-blue-light) 0 33.333%,
+    var(--color-yellow) 33.333% 66.666%,
+    var(--color-red) 66.666% 100%
+  );
+}
+
+/* Subtle scroll-reveal (see components/ui/Reveal.jsx) */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform: translateY(12px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
 }
 .reveal.is-visible {
   opacity: 1;
   transform: none;
 }
 
-/* Decorative backgrounds */
-.bg-grid-dark {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 56px 56px;
-}
-.bg-grid-light {
-  background-image:
-    linear-gradient(rgba(21, 95, 160, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(21, 95, 160, 0.06) 1px, transparent 1px);
-  background-size: 56px 56px;
-}
 .placeholder-stripes {
-  background-image: repeating-linear-gradient(135deg, currentColor 0 1px, transparent 1px 14px);
+  background-image: repeating-linear-gradient(135deg, currentColor 0 1px, transparent 1px 12px);
 }
 
 @media (prefers-reduced-motion: reduce) {

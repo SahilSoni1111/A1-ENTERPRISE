@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Container from "../ui/Container";
 import Button from "../ui/Button";
 import Reveal from "../ui/Reveal";
@@ -7,71 +7,62 @@ import { hero } from "../../data/siteContent";
 
 export default function Hero() {
   return (
-    <section id="home" className="relative overflow-hidden bg-navy pb-24 pt-32 lg:pb-32 lg:pt-44">
-      {/* Background decoration */}
-      <div className="bg-grid-dark absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_left,black_30%,transparent_75%)]" />
-      <div className="absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full bg-royal/30 blur-[120px]" />
-      <div className="absolute -bottom-40 left-1/4 h-80 w-80 rounded-full bg-corporate/30 blur-[120px]" />
-
-      <Container className="relative grid items-center gap-14 lg:grid-cols-12 lg:gap-12">
+    <section id="home" className="bg-paper pt-[4.75rem]">
+      <Container className="grid gap-12 py-14 sm:py-20 lg:grid-cols-12 lg:gap-10 lg:py-24">
         {/* Text */}
-        <div className="lg:col-span-6">
+        <div className="flex flex-col justify-center lg:col-span-6">
           <Reveal>
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-sky">
-              <Sparkles className="h-3.5 w-3.5" />
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-muted">
+              <span className="mr-3 inline-block h-2 w-2 rounded-full bg-red align-middle" />
               {hero.eyebrow}
-            </span>
+            </p>
           </Reveal>
-          <Reveal delay={100}>
-            <h1 className="mt-6 text-4xl font-extrabold leading-[1.08] text-white sm:text-5xl lg:text-[3.6rem]">
+          <Reveal delay={80}>
+            <h1 className="mt-6 text-[2.5rem] font-extrabold leading-[1.04] text-ink sm:text-6xl lg:text-[4.1rem]">
               {hero.title}
             </h1>
           </Reveal>
-          <Reveal delay={200}>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">{hero.description}</p>
+          <Reveal delay={160}>
+            <p className="mt-6 max-w-lg text-base leading-relaxed text-muted sm:text-lg">{hero.description}</p>
           </Reveal>
-          <Reveal delay={300} className="mt-9 flex flex-col gap-3 sm:flex-row sm:gap-4">
+          <Reveal delay={240} className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Button href={hero.primaryCta.href} size="lg" icon={ArrowRight}>
               {hero.primaryCta.label}
             </Button>
-            <Button href={hero.secondaryCta.href} size="lg" variant="outlineLight">
+            <Button href={hero.secondaryCta.href} size="lg" variant="outline">
               {hero.secondaryCta.label}
             </Button>
-          </Reveal>
-          <Reveal delay={400}>
-            <ul className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-8 sm:flex-row sm:flex-wrap sm:gap-x-8">
-              {hero.highlights.map((item, i) => (
-                <li key={i} className="flex items-center gap-2 text-sm font-medium text-white/80">
-                  <CheckCircle2 className="h-4 w-4 text-royal" />
-                  {item}
-                </li>
-              ))}
-            </ul>
           </Reveal>
         </div>
 
         {/* Image */}
-        <Reveal delay={200} className="relative lg:col-span-6">
-          <div className="absolute -right-3 -top-3 hidden h-full w-full rounded-3xl border border-white/15 sm:block lg:-right-5 lg:-top-5" />
+        <Reveal delay={120} className="lg:col-span-6">
           <ImagePlaceholder
             src={hero.image}
             label="Hero Image"
             hint={hero.imageHint}
-            variant="dark"
-            className="relative aspect-[4/3] rounded-3xl shadow-2xl shadow-black/30 ring-1 ring-white/10"
+            className="aspect-[4/3] w-full"
           />
-          {/* Floating card */}
-          <div className="absolute -bottom-8 left-4 flex items-center gap-4 rounded-2xl bg-white p-4 pr-6 shadow-2xl shadow-navy/40 sm:-left-6 sm:p-5">
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-sky text-royal">
-              <Sparkles className="h-6 w-6" />
-            </span>
-            <div>
-              <p className="font-display text-base font-bold text-navy">{hero.floatingCard.title}</p>
-              <p className="text-sm text-navy/60">{hero.floatingCard.text}</p>
-            </div>
+          <div className="flex items-center justify-between gap-4 border-x border-b border-line bg-white px-5 py-4">
+            <p className="font-display font-bold text-ink">{hero.floatingCard.title}</p>
+            <p className="text-sm text-muted">{hero.floatingCard.text}</p>
           </div>
         </Reveal>
       </Container>
+
+      {/* Highlights strip */}
+      <div className="border-t border-line bg-white">
+        <Container>
+          <ul className="grid divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            {hero.highlights.map((item, i) => (
+              <li key={i} className="flex items-baseline gap-3 py-5 sm:px-6 sm:first:pl-0">
+                <span className="font-mono text-xs text-red">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-medium text-ink">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </div>
     </section>
   );
 }
