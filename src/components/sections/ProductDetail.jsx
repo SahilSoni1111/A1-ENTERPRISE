@@ -7,7 +7,7 @@ import { emails, phones, whatsappLink } from "../../data/siteContent";
 /** Full page for one product. Rendered at #/products/<slug>. */
 export default function ProductDetail({ product }) {
   const { title, category, details } = product;
-  const { summary, price, specs = [], applications = [], alsoAvailable, gallery = [] } = details;
+  const { summary, price, highlight, overview = [], specs = [], applications = [], alsoAvailable, gallery = [] } = details;
 
   const enquiry = `Hello A1 Enterprise, I would like details about ${title}.`;
   const [mainPhone] = phones;
@@ -49,9 +49,12 @@ export default function ProductDetail({ product }) {
 
           {price && (
             <div className="mt-8 border-2 border-ink">
-              <div className="flex items-baseline gap-3 px-6 pb-4 pt-5">
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-6 pb-4 pt-5">
                 <span className="font-display text-5xl font-extrabold text-red">{price.amount}</span>
                 <span className="font-medium text-ink">{price.unit}</span>
+                {price.tax && (
+                  <span className="rounded-[3px] bg-ink px-2 py-0.5 text-sm font-semibold text-white">{price.tax}</span>
+                )}
               </div>
               <p className="border-t border-ink/15 bg-skin-light px-6 py-3 font-mono text-xs uppercase tracking-[0.12em] text-ink">
                 {price.note}
@@ -59,10 +62,12 @@ export default function ProductDetail({ product }) {
             </div>
           )}
 
-          <p className="mt-5 flex items-center gap-3 bg-yellow px-4 py-3 font-semibold text-ink">
-            <ShieldCheck className="h-5 w-5 shrink-0" />
-            5-year warranty · Test certificate · Installation available
-          </p>
+          {highlight && (
+            <p className="mt-5 flex items-center gap-3 bg-yellow px-4 py-3 font-semibold text-ink">
+              <ShieldCheck className="h-5 w-5 shrink-0" />
+              {highlight}
+            </p>
+          )}
 
           {/* Enquiry */}
           <div className="mt-8">
@@ -114,6 +119,20 @@ export default function ProductDetail({ product }) {
           </div>
         </div>
       </Container>
+
+      {/* Overview write-up */}
+      {overview.length > 0 && (
+        <section className="border-t border-line py-14 lg:py-20">
+          <Container className="grid gap-8 lg:grid-cols-12">
+            <h2 className="text-2xl font-extrabold text-ink sm:text-3xl lg:col-span-4">About {title}</h2>
+            <div className="max-w-2xl space-y-5 text-lg leading-relaxed text-ink/80 lg:col-span-8">
+              {overview.map((para, i) => (
+                <p key={i}>{para}</p>
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
 
       {/* Specs + applications */}
       <section className="border-t border-line bg-skin-light py-14 lg:py-20">

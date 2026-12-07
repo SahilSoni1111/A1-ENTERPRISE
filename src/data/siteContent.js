@@ -102,16 +102,24 @@ const pondLiner = {
   slug: "pond-liner",
   title: "RPE Pond Liner",
   category: "Geomembrane",
-  description: "500 micron, Type 2, IS 15351, UV-stabilised pond lining. Supplied with test certificate and installation.",
+  description:
+    "500 micron, Type 2, IS 15351 pond liner. UV-stabilised, 5-year warranty, supplied with test certificate and installation.",
   image: "/images/products/pond-liner-filled.jpg",
   details: {
     summary:
-      "Reinforced polyethylene (RPE) pond liner for farm ponds, fish ponds and water storage. UV-stabilised and certified to IS 15351, supplied with a test certificate and installed by our team at reasonable rates.",
+      "Heavy-duty RPE pond liner that keeps farm ponds, fish ponds and water tanks watertight. Certified to IS 15351 Type 2, UV-stabilised, and installed on site by our own team.",
     price: {
       amount: "₹145",
       unit: "per sq. metre",
+      tax: "+ GST",
       note: "500 micron · Type 2 · IS 15351",
     },
+    highlight: "5-year warranty · Test certificate · Installation available",
+    overview: [
+      "An unlined pond loses much of its water to seepage. A pond lined with our reinforced polyethylene (RPE) liner holds rainwater and borewell water through the dry months, so it is there when your crops or fish need it.",
+      "The liner is made from woven polyethylene fabric with a laminated coating. That makes it strong against stones and roots, and flexible enough to follow sloped embankments without cracking. It is UV-stabilised for years of direct sun and carries a 5-year warranty.",
+      "Every supply comes with a test certificate. Our team measures the site, lays the liner and anchors the edges, so the pond is ready to fill. We deliver anywhere in India.",
+    ],
     specs: [
       { label: "Material", value: "RPE (Reinforced Polyethylene)" },
       { label: "Thickness", value: "500 micron" },
@@ -120,9 +128,10 @@ const pondLiner = {
       { label: "Warranty", value: "5 years" },
       { label: "Test certificate", value: "Provided with every supply" },
       { label: "Installation", value: "Available on site" },
+      { label: "Delivery", value: "Anywhere in India" },
     ],
     applications: ["Agriculture and farm ponds", "Fisheries", "Water storage", "Covering materials"],
-    alsoAvailable: "RPE tarpaulins for agriculture and for covering materials are also available.",
+    alsoAvailable: "Tarpaulins for agriculture and for covering materials are also available.",
     gallery: [
       { src: "/images/products/pond-liner-filled.jpg", alt: "Filled farm pond lined with RPE pond liner" },
       { src: "/images/products/pond-liner-side.jpg", alt: "Lined pond with soil-anchored edges" },
@@ -138,11 +147,61 @@ const pondLiner = {
   },
 };
 
+const tarpaulin = {
+  id: 2,
+  slug: "tarpaulin",
+  title: "Tarpaulin",
+  category: "Covers",
+  description: "UV-treated PE tarpaulins and truck tarpaulins in all sizes, for farms, transport and storage.",
+  image: "/images/products/tarpaulin-blue-bales.jpg",
+  details: {
+    summary:
+      "Waterproof, UV-treated PE tarpaulins for covering crops, stored goods, trucks and materials. Available in all sizes, including truck tarpaulins, with delivery anywhere in India.",
+    price: {
+      amount: "₹190",
+      unit: "per kg",
+      tax: "+ GST",
+      note: "UV-treated PE tarpaulin · All sizes",
+    },
+    highlight: "UV treated · All sizes · Delivery anywhere in India",
+    overview: [
+      "Rain, dust and sun spoil grain, fodder and stored material quickly. Our tarpaulins keep them dry and covered, in the field, in the godown and on the road.",
+      "They are made from woven polyethylene laminated for water resistance, and UV-treated so they last through long outdoor use.",
+      "We stock standard sheet sizes and truck tarpaulins in every common size, in silver, orange and blue. Tarpaulins are priced by weight, packed in bales, and dispatched anywhere in India.",
+    ],
+    specs: [
+      { label: "Material", value: "PE (polyethylene) tarpaulin" },
+      { label: "Treatment", value: "UV-treated" },
+      { label: "Sizes", value: "All sizes, including truck tarpaulins" },
+      { label: "Colours", value: "Silver, orange, blue" },
+      { label: "Pricing", value: "By weight, ₹190 per kg + GST" },
+      { label: "Packing", value: "Bales" },
+      { label: "Delivery", value: "Anywhere in India" },
+    ],
+    applications: [
+      "Agriculture and crop covering",
+      "Truck and transport covering",
+      "Covering stored goods and materials",
+      "Godown and warehouse storage",
+    ],
+    alsoAvailable:
+      "Also available: green net, LD, HDPE and PP bags and sheets, and poultry curtains. Ask us for current rates.",
+    gallery: [
+      { src: "/images/products/tarpaulin-blue-bales.jpg", alt: "Blue tarpaulin bales ready for dispatch" },
+      { src: "/images/products/tarpaulin-warehouse.jpg", alt: "Orange tarpaulin bales in our warehouse" },
+      { src: "/images/products/tarpaulin-orange-bales.jpg", alt: "UV-treated orange tarpaulin bales" },
+      { src: "/images/products/tarpaulin-silver-bales.jpg", alt: "Silver PE tarpaulin sheets, 50 x 50 size" },
+      { src: "/images/products/tarpaulin-silver-stock.jpg", alt: "Silver tarpaulin stock in the packing area" },
+    ],
+  },
+};
+
 export const products = [
   pondLiner,
-  ...Array.from({ length: 5 }, (_, i) => ({
-    id: i + 2,
-    title: `Product Name ${String(i + 2).padStart(2, "0")}`,
+  tarpaulin,
+  ...Array.from({ length: 4 }, (_, i) => ({
+    id: i + 3,
+    title: `Product Name ${String(i + 3).padStart(2, "0")}`,
     category: "Category",
     description: "Short product description placeholder.",
     image: "",
