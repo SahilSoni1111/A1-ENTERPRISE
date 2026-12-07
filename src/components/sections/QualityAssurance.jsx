@@ -35,7 +35,7 @@ export default function QualityAssurance() {
             <ImagePlaceholder src={quality.labImage} label="Testing / Lab Image" hint="1000 × 1000" className="h-full min-h-72" />
           </Reveal>
 
-          <Reveal delay={80} className="border border-line bg-paper p-6 sm:p-8 lg:col-span-3">
+          <Reveal delay={80} className="border border-line bg-skin-light p-6 sm:p-8 lg:col-span-3">
             <h3 className="text-2xl font-bold text-ink">{quality.certificationsTitle}</h3>
             <p className="mt-1 text-sm text-muted">{quality.certificationsDescription}</p>
 

@@ -67,7 +67,7 @@ export default function Header() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="grid h-11 w-11 place-items-center rounded-[3px] text-ink transition-colors hover:bg-paper xl:hidden"
+            className="grid h-11 w-11 place-items-center rounded-[3px] text-ink transition-colors hover:bg-skin xl:hidden"
           >
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>

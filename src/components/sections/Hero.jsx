@@ -7,7 +7,7 @@ import { hero } from "../../data/siteContent";
 
 export default function Hero() {
   return (
-    <section id="home" className="bg-paper pt-[4.75rem]">
+    <section id="home" className="bg-skin pt-[4.75rem]">
       <Container className="grid gap-12 py-14 sm:py-20 lg:grid-cols-12 lg:gap-10 lg:py-24">
         {/* Text */}
         <div className="flex flex-col justify-center lg:col-span-6">

@@ -25,7 +25,7 @@ export default function SectionHeading({
             centered ? "justify-center" : ""
           } ${dark ? "text-white/60" : "text-muted"}`}
         >
-          {index && <span className="text-red">{index}</span>}
+          {index && <span className={dark ? "text-yellow" : "text-red"}>{index}</span>}
           {index && <span className={`h-px w-6 ${dark ? "bg-white/30" : "bg-ink/25"}`} />}
           {eyebrow}
         </p>

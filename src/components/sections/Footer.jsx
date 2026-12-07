@@ -15,15 +15,15 @@ export default function Footer() {
   return (
     <footer className="bg-ink text-white">
       {/* CTA band */}
-      <div className="bg-red">
+      <div className="bg-yellow text-ink">
         <Container className="flex flex-col items-start justify-between gap-6 py-10 md:flex-row md:items-center">
           <div>
             <h3 className="text-2xl font-extrabold sm:text-3xl">Call To Action Heading Placeholder</h3>
-            <p className="mt-2 text-white/80">Short supporting text placeholder.</p>
+            <p className="mt-2 text-ink/70">Short supporting text placeholder.</p>
           </div>
           <a
             href={headerCta.href}
-            className="inline-flex shrink-0 items-center gap-2 rounded-[3px] bg-white px-6 py-3.5 font-semibold text-ink transition-colors hover:bg-ink hover:text-white"
+            className="inline-flex shrink-0 items-center gap-2 rounded-[3px] bg-ink px-6 py-3.5 font-semibold text-white transition-colors hover:bg-red"
           >
             {headerCta.label}
             <ArrowRight className="h-4 w-4" />

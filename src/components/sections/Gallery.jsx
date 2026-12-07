@@ -41,7 +41,7 @@ export default function Gallery() {
   }, [active, close, prev, next]);
 
   return (
-    <section id="gallery" className="bg-paper py-20 sm:py-24 lg:py-28">
+    <section id="gallery" className="bg-skin py-20 sm:py-24 lg:py-28">
       <Container>
         <SectionHeading index="07" eyebrow={gallerySection.eyebrow} title={gallerySection.title} description={gallerySection.description} />
 

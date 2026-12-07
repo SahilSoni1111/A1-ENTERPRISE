@@ -75,7 +75,7 @@ export default function Contact() {
           </Reveal>
 
           {/* Inquiry form */}
-          <Reveal delay={80} className="bg-paper p-7 sm:p-10 lg:col-span-3">
+          <Reveal delay={80} className="bg-skin-light p-7 sm:p-10 lg:col-span-3">
             <h3 className="text-2xl font-bold text-ink">Send an Inquiry</h3>
             <p className="mt-2 text-muted">Form introduction placeholder.</p>
 

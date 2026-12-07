@@ -8,7 +8,7 @@ import { products, productsSection } from "../../data/siteContent";
 
 export default function Products() {
   return (
-    <section id="products" className="bg-paper py-20 sm:py-24 lg:py-28">
+    <section id="products" className="bg-skin-light py-20 sm:py-24 lg:py-28">
       <Container>
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading

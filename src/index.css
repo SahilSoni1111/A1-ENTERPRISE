@@ -2,27 +2,28 @@
 
 /* ------------------------------------------------------------------
    A1 ENTERPRISE — brand theme
-   Colours are taken from the logo: red disc, yellow ring, blue ring.
+   Palette: yellow, blue, red (from the logo) + black, skin, white.
    Change values here and they update everywhere.
 
    Usage in classes:
-     bg-ink, text-red, border-line, bg-paper, text-blue, bg-yellow …
+     bg-ink, text-red, border-line, bg-skin, text-blue, bg-yellow …
 ------------------------------------------------------------------- */
 @theme {
   /* Logo colours */
   --color-red: #d2343b;        /* logo disc — primary action colour */
   --color-red-dark: #b0262c;
-  --color-yellow: #e5c614;     /* logo inner ring — accents only */
+  --color-yellow: #f2c418;     /* logo inner ring */
   --color-blue: #2f5f8f;       /* logo outer ring, deepened for text contrast */
   --color-blue-light: #4f7aa3; /* logo outer ring as printed */
 
-  /* Neutrals */
-  --color-ink: #14202e;        /* text + dark sections */
-  --color-ink-soft: #1d2b3b;   /* raised surfaces on dark */
-  --color-paper: #f5f3ee;      /* warm off-white section background */
-  --color-line: #e2ddd2;       /* hairlines on light backgrounds */
-  --color-stone: #e9e5dc;      /* empty image slots */
-  --color-muted: #5b6573;      /* secondary text */
+  /* Black, skin, white */
+  --color-ink: #121212;        /* black — text + dark sections */
+  --color-ink-soft: #1f1f1f;   /* raised surfaces on black */
+  --color-skin: #f3dfcb;       /* skin — section backgrounds */
+  --color-skin-light: #faf0e6; /* lighter skin for panels */
+  --color-line: #e3cdb8;       /* hairlines on skin / white */
+  --color-stone: #ead2bc;      /* empty image slots */
+  --color-muted: #5e5650;      /* secondary text */
 
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Archivo", "IBM Plex Sans", ui-sans-serif, sans-serif;
