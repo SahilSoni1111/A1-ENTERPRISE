@@ -1,4 +1,5 @@
 import Reveal from "./Reveal";
+import { Rangoli } from "./Folk";
 
 /**
  * Section intro: small label, title and description.
@@ -26,7 +27,7 @@ export default function SectionHeading({
           } ${dark ? "text-white/60" : "text-muted"}`}
         >
           {index && <span className={dark ? "text-yellow" : "text-red"}>{index}</span>}
-          {index && <span className={`h-px w-6 ${dark ? "bg-white/30" : "bg-ink/25"}`} />}
+          {index && <Rangoli className={`h-4 w-4 ${dark ? "text-yellow/70" : "text-red/70"}`} />}
           {eyebrow}
         </p>
       )}

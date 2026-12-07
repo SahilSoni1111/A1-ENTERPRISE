@@ -1,35 +1,57 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, MessageCircle } from "lucide-react";
 import Container from "../ui/Container";
 import Button from "../ui/Button";
 import Reveal from "../ui/Reveal";
-import ImagePlaceholder from "../ui/ImagePlaceholder";
-import { hero } from "../../data/siteContent";
+import HeroSlideshow from "../ui/HeroSlideshow";
+import { WarliBand } from "../ui/Folk";
+import { hero, products, phones, whatsappLink, countryside } from "../../data/siteContent";
+
+const whatsapp = phones[0] ? whatsappLink(phones[0].number, "Hello A1 Enterprise, I would like to know your rates.") : "#contact";
 
 export default function Hero() {
+  const priced = products.filter((p) => p.details?.price);
+
   return (
     <section id="home" className="bg-skin pt-[4.75rem]">
-      <Container className="grid gap-12 py-14 sm:py-20 lg:grid-cols-12 lg:gap-10 lg:py-24">
+      <div className="relative overflow-hidden bg-ink">
+        {/* Countryside backdrop; the product photo on the right stays the focus. */}
+        <img
+          src={countryside.hero.src}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
+          fetchPriority="high"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/70 to-ink/40" />
+      <Container className="relative grid gap-12 py-14 sm:py-20 lg:grid-cols-12 lg:gap-10 lg:py-20">
         {/* Text */}
         <div className="flex flex-col justify-center lg:col-span-6">
           <Reveal>
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-muted">
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-white/70">
               <span className="mr-3 inline-block h-2 w-2 rounded-full bg-red align-middle" />
               {hero.eyebrow}
             </p>
           </Reveal>
-          <Reveal delay={80}>
-            <h1 className="mt-6 text-[2.5rem] font-extrabold leading-[1.04] text-ink sm:text-6xl lg:text-[4.1rem]">
+          {hero.localLine && (
+            <Reveal delay={60}>
+              <p lang="hi" className="mt-6 font-deva text-2xl text-yellow sm:text-[1.7rem]">
+                {hero.localLine}
+              </p>
+            </Reveal>
+          )}
+          <Reveal delay={100}>
+            <h1 className="mt-3 text-[2.6rem] font-extrabold leading-[1.02] text-white sm:text-6xl lg:text-[4.1rem]">
               {hero.title}
             </h1>
           </Reveal>
           <Reveal delay={160}>
-            <p className="mt-6 max-w-lg text-base leading-relaxed text-muted sm:text-lg">{hero.description}</p>
+            <p className="mt-6 max-w-lg text-base leading-relaxed text-white/80 sm:text-lg">{hero.description}</p>
           </Reveal>
           <Reveal delay={240} className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Button href={hero.primaryCta.href} size="lg" icon={ArrowRight}>
               {hero.primaryCta.label}
             </Button>
-            <Button href={hero.secondaryCta.href} size="lg" variant="outline">
+            <Button href={whatsapp} target="_blank" rel="noopener noreferrer" size="lg" variant="outlineLight">
+              <MessageCircle className="h-4 w-4" />
               {hero.secondaryCta.label}
             </Button>
           </Reveal>
@@ -37,27 +59,38 @@ export default function Hero() {
 
         {/* Image */}
         <Reveal delay={120} className="lg:col-span-6">
-          <ImagePlaceholder
-            src={hero.image}
-            label="Hero Image"
-            hint={hero.imageHint}
-            className="aspect-[4/3] w-full"
-          />
-          <div className="flex items-center justify-between gap-4 border-x border-b border-line bg-white px-5 py-4">
-            <p className="font-display font-bold text-ink">{hero.floatingCard.title}</p>
-            <p className="text-sm text-muted">{hero.floatingCard.text}</p>
-          </div>
+          <HeroSlideshow slides={hero.slides} />
         </Reveal>
       </Container>
+        {countryside.hero.credit && (
+          <p className="absolute bottom-2 right-3 text-[11px] text-white/55">
+            Background: {countryside.hero.place}. Photo:{" "}
+            <a href={countryside.hero.credit.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
+              {countryside.hero.credit.name}
+            </a>{" "}
+            / Unsplash
+          </p>
+        )}
+      </div>
 
-      {/* Highlights strip */}
-      <div className="border-t border-line bg-white">
+      <WarliBand />
+
+      {/* Rates strip: one cell per priced product */}
+      <div className="bg-white">
         <Container>
           <ul className="grid divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-            {hero.highlights.map((item, i) => (
-              <li key={i} className="flex items-baseline gap-3 py-5 sm:px-6 sm:first:pl-0">
-                <span className="font-mono text-xs text-red">{String(i + 1).padStart(2, "0")}</span>
-                <span className="font-medium text-ink">{item}</span>
+            {priced.map((p) => (
+              <li key={p.id}>
+                <a href={p.href} className="group flex items-center justify-between gap-4 py-5 sm:px-6 sm:first:pl-0">
+                  <span>
+                    <span className="block font-display font-bold text-ink group-hover:text-red">{p.title}</span>
+                    <span className="mt-0.5 block text-sm text-muted">
+                      <span className="font-semibold text-red">{p.details.price.amount}</span> {p.details.price.unit}{" "}
+                      {p.details.price.tax}
+                    </span>
+                  </span>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-ink/30 transition-colors group-hover:text-red" />
+                </a>
               </li>
             ))}
           </ul>

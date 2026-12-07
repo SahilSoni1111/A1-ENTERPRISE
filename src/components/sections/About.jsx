@@ -5,20 +5,27 @@ import Reveal from "../ui/Reveal";
 import SectionHeading from "../ui/SectionHeading";
 import ImagePlaceholder from "../ui/ImagePlaceholder";
 import { about } from "../../data/siteContent";
+import { Rangoli } from "../ui/Folk";
 
 export default function About() {
   return (
     <section id="about" className="py-20 sm:py-24 lg:py-28">
       <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
         {/* Images */}
-        <Reveal className="grid grid-cols-5 gap-3 self-start lg:col-span-6">
+        <Reveal className="relative grid grid-cols-5 gap-3 self-start lg:col-span-6">
+          <Rangoli className="pointer-events-none absolute -left-10 -top-10 h-32 w-32 text-yellow/60" />
           <ImagePlaceholder
             src={about.image}
+            alt={about.imageAlt}
             label="About Image"
-            hint="1200 × 1400"
             className="col-span-3 row-span-2 aspect-[3/4]"
           />
-          <ImagePlaceholder src={about.secondaryImage} label="Image" className="col-span-2 aspect-square" />
+          <ImagePlaceholder
+            src={about.secondaryImage}
+            alt={about.secondaryImageAlt}
+            label="Image"
+            className="col-span-2 aspect-square"
+          />
           <div className="col-span-2 flex flex-col justify-end bg-ink p-5 text-white">
             <p className="font-display text-lg font-bold leading-tight">{about.badge.title}</p>
             <p className="mt-1 text-sm text-white/60">{about.badge.text}</p>

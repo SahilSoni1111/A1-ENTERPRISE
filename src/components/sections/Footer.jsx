@@ -14,12 +14,18 @@ export default function Footer() {
 
   return (
     <footer className="bg-ink text-white">
+      <div className="motif-band" aria-hidden="true" />
       {/* CTA band */}
-      <div className="bg-yellow text-ink">
+      <div className="gond-dots bg-yellow text-ink">
         <Container className="flex flex-col items-start justify-between gap-6 py-10 md:flex-row md:items-center">
           <div>
-            <h3 className="text-2xl font-extrabold sm:text-3xl">Call To Action Heading Placeholder</h3>
-            <p className="mt-2 text-ink/70">Short supporting text placeholder.</p>
+            {footer.ctaLocal && (
+              <p lang="hi" className="font-deva text-xl text-red">
+                {footer.ctaLocal}
+              </p>
+            )}
+            <h3 className="mt-1 text-2xl font-extrabold sm:text-3xl">{footer.ctaTitle}</h3>
+            <p className="mt-2 text-ink/75">{footer.ctaText}</p>
           </div>
           <a
             href={headerCta.href}
@@ -97,6 +103,7 @@ export default function Footer() {
           <p>
             © {year} {company.name}. All rights reserved.
           </p>
+          {footer.bottomLinks.length > 0 && (
           <ul className="flex gap-6">
             {footer.bottomLinks.map((link) => (
               <li key={link.label}>
@@ -106,6 +113,8 @@ export default function Footer() {
               </li>
             ))}
           </ul>
+          )}
+          <p>Countryside photos from Unsplash.</p>
         </Container>
       </div>
       <div className="brand-band h-1" aria-hidden="true" />

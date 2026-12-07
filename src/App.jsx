@@ -5,14 +5,15 @@ import About from "./components/sections/About";
 import Products from "./components/sections/Products";
 import Applications from "./components/sections/Applications";
 import WhyChooseUs from "./components/sections/WhyChooseUs";
-import Manufacturing from "./components/sections/Manufacturing";
+import Supply from "./components/sections/Supply";
 import QualityAssurance from "./components/sections/QualityAssurance";
 import Gallery from "./components/sections/Gallery";
 import Contact from "./components/sections/Contact";
 import Footer from "./components/sections/Footer";
 import ProductDetail from "./components/sections/ProductDetail";
 import BackToTop from "./components/ui/BackToTop";
-import { company, products } from "./data/siteContent";
+import PhotoBand from "./components/ui/PhotoBand";
+import { company, countryside, products } from "./data/siteContent";
 
 /* Product pages live at #/products/<slug>; every other hash is a section on the home page. */
 function useHash() {
@@ -53,12 +54,14 @@ export default function App() {
           <>
             <Hero />
             <About />
+            <PhotoBand photo={countryside.afterAbout} />
             <Products />
             <Applications />
             <WhyChooseUs />
-            <Manufacturing />
+            <Supply />
             <QualityAssurance />
             <Gallery />
+            <PhotoBand photo={countryside.beforeContact} />
             <Contact />
           </>
         )}

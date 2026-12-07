@@ -5,6 +5,8 @@ import ImagePlaceholder from "../ui/ImagePlaceholder";
 import { quality } from "../../data/siteContent";
 
 export default function QualityAssurance() {
+  const CertIcon = quality.certIcon;
+
   return (
     <section id="quality" className="py-20 sm:py-24 lg:py-28">
       <Container>
@@ -32,21 +34,23 @@ export default function QualityAssurance() {
         {/* Lab image + certifications */}
         <div className="mt-16 grid items-stretch gap-5 lg:grid-cols-5">
           <Reveal className="lg:col-span-2">
-            <ImagePlaceholder src={quality.labImage} label="Testing / Lab Image" hint="1000 × 1000" className="h-full min-h-72" />
+            <ImagePlaceholder src={quality.labImage} alt={quality.labImageAlt} label="Quality Image" className="h-full min-h-72" />
           </Reveal>
 
           <Reveal delay={80} className="border border-line bg-skin-light p-6 sm:p-8 lg:col-span-3">
             <h3 className="text-2xl font-bold text-ink">{quality.certificationsTitle}</h3>
-            <p className="mt-1 text-sm text-muted">{quality.certificationsDescription}</p>
 
-            <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {quality.certifications.map((cert, i) => (
-                <figure key={i} className="border border-line bg-white p-3">
-                  <ImagePlaceholder src={cert.image} alt={cert.name} label="Certificate" className="aspect-[3/4] w-full" />
-                  <figcaption className="mt-3 text-center text-sm font-medium text-ink">{cert.name}</figcaption>
-                </figure>
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+              {quality.certifications.map((cert) => (
+                <li key={cert.name} className="flex gap-4 border border-line bg-white p-5">
+                  {CertIcon && <CertIcon className="mt-0.5 h-5 w-5 shrink-0 text-blue" strokeWidth={1.75} />}
+                  <span>
+                    <span className="block font-display text-lg font-bold text-ink">{cert.name}</span>
+                    <span className="mt-1 block text-sm leading-relaxed text-muted">{cert.text}</span>
+                  </span>
+                </li>
               ))}
-            </div>
+            </ul>
           </Reveal>
         </div>
       </Container>

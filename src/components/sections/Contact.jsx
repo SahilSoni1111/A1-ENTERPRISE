@@ -3,8 +3,8 @@ import { CheckCircle2, ChevronDown, MessageCircle } from "lucide-react";
 import Container from "../ui/Container";
 import Reveal from "../ui/Reveal";
 import SectionHeading from "../ui/SectionHeading";
-import ImagePlaceholder from "../ui/ImagePlaceholder";
-import { contact } from "../../data/siteContent";
+import { Rangoli } from "../ui/Folk";
+import { contact, countryside, phones, whatsappLink } from "../../data/siteContent";
 
 const inputClass =
   "w-full rounded-[3px] border border-line bg-white px-4 py-3 text-ink placeholder:text-ink/35 transition-colors focus:border-blue focus:outline-none focus:ring-2 focus:ring-blue/15";
@@ -24,11 +24,24 @@ function Field({ label, id, required, children }) {
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
 
-  // TODO: connect to your backend / email service (e.g. Formspree, EmailJS, your own API).
+  // No server needed: the enquiry opens in WhatsApp, ready to send to our first number.
   const handleSubmit = (e) => {
     e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const line = (label, key) => (f.get(key) ? `${label}: ${f.get(key)}` : null);
+    const message = [
+      "Hello A1 Enterprise, I have an enquiry.",
+      line("Name", "name"),
+      line("Company", "company"),
+      line("Phone", "phone"),
+      line("Email", "email"),
+      line("Product", "product"),
+      line("Message", "message"),
+    ]
+      .filter(Boolean)
+      .join("\n");
+    if (phones[0]) window.open(whatsappLink(phones[0].number, message), "_blank", "noopener");
     setSubmitted(true);
-    e.currentTarget.reset();
   };
 
   return (
@@ -75,19 +88,32 @@ export default function Contact() {
                 </li>
               ))}
             </ul>
-            <ImagePlaceholder
-              src={contact.mapImage}
-              label="Map / Location"
-              hint="Replace with image or embedded map"
-              variant="dark"
-              className="mt-10 aspect-[16/9] lg:mt-auto"
-            />
+            {countryside.contactPanel?.src && (
+              <figure className="mt-10 lg:mt-auto">
+                <img
+                  src={countryside.contactPanel.src}
+                  alt={countryside.contactPanel.alt}
+                  loading="lazy"
+                  className="aspect-[16/9] w-full object-cover"
+                />
+                <figcaption className="mt-2 text-[11px] text-white/45">
+                  Photo:{" "}
+                  <a href={countryside.contactPanel.credit.url} target="_blank" rel="noopener noreferrer" className="underline">
+                    {countryside.contactPanel.credit.name}
+                  </a>{" "}
+                  / Unsplash
+                </figcaption>
+              </figure>
+            )}
           </Reveal>
 
           {/* Inquiry form */}
-          <Reveal delay={80} className="bg-skin-light p-7 sm:p-10 lg:col-span-3">
-            <h3 className="text-2xl font-bold text-ink">Send an Inquiry</h3>
-            <p className="mt-2 text-muted">Form introduction placeholder.</p>
+          <Reveal delay={80} className="relative overflow-hidden bg-skin-light p-7 sm:p-10 lg:col-span-3">
+            <Rangoli className="pointer-events-none absolute -right-14 -top-14 h-52 w-52 text-red/10" />
+            <h3 className="relative text-2xl font-bold text-ink">Send an enquiry</h3>
+            <p className="mt-2 text-muted">
+              Fill this in and press the button. WhatsApp opens with your message ready to send.
+            </p>
 
             {submitted && (
               <div
@@ -106,11 +132,11 @@ export default function Contact() {
               <Field label="Company" id="company">
                 <input id="company" name="company" type="text" placeholder="Company name" className={inputClass} />
               </Field>
-              <Field label="Email Address" id="email" required>
-                <input id="email" name="email" type="email" required placeholder="you@example.com" className={inputClass} />
+              <Field label="Phone / WhatsApp number" id="phone" required>
+                <input id="phone" name="phone" type="tel" required placeholder="10-digit mobile number" className={inputClass} />
               </Field>
-              <Field label="Phone Number" id="phone">
-                <input id="phone" name="phone" type="tel" placeholder="Phone number" className={inputClass} />
+              <Field label="Email Address" id="email">
+                <input id="email" name="email" type="email" placeholder="you@example.com" className={inputClass} />
               </Field>
               <div className="sm:col-span-2">
                 <Field label="Product of Interest" id="product">
@@ -137,7 +163,7 @@ export default function Contact() {
                     name="message"
                     rows={5}
                     required
-                    placeholder="Write your message"
+                    placeholder="Size, quantity and where it should be delivered"
                     className={`${inputClass} resize-y`}
                   />
                 </Field>
@@ -148,6 +174,7 @@ export default function Contact() {
                   type="submit"
                   className="inline-flex items-center justify-center gap-2 rounded-[3px] bg-red px-7 py-3.5 font-semibold text-white transition-colors hover:bg-red-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2"
                 >
+                  <MessageCircle className="h-4 w-4" />
                   {contact.submitLabel}
                 </button>
               </div>

@@ -31,6 +31,16 @@ export default function Products() {
             </Reveal>
           ))}
         </div>
+
+        {productsSection.alsoAvailable && (
+          <Reveal className="mt-8 flex flex-col gap-3 border-l-4 border-yellow bg-white px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-ink">{productsSection.alsoAvailable}</p>
+            <a href="#contact" className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-red hover:underline">
+              Ask for rates
+              <ArrowRight className="h-4 w-4" />
+            </a>
+          </Reveal>
+        )}
       </Container>
     </section>
   );

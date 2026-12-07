@@ -13,21 +13,18 @@
 ===================================================================== */
 
 import {
-  Box,
-  Shapes,
-  Settings2,
-  ShieldCheck,
-  Truck,
-  Headset,
-  Gauge,
-  FlaskConical,
-  ClipboardCheck,
-  Microscope,
+  BadgeCheck,
   FileCheck2,
+  Wrench,
+  IndianRupee,
+  Truck,
+  MessageCircle,
+  Ruler,
+  PackageCheck,
+  ClipboardCheck,
   Phone,
   Mail,
   MapPin,
-  Clock,
 } from "lucide-react";
 
 /* ---------- Company / branding ---------- */
@@ -39,8 +36,9 @@ export const company = {
   logoOnDark: "",
   // Text shown next to the logo in the header/footer.
   wordmark: "A1 Enterprise",
-  wordmarkSub: "Manufacturer",
-  shortDescription: "Short company description placeholder. Replace with one or two lines about your business.",
+  wordmarkSub: "Nagpur · India",
+  shortDescription:
+    "Pond liners, tarpaulins and poultry curtains for farms, fisheries and poultry sheds. Based in Nagpur, delivering across India.",
 };
 
 /* ---------- Navigation ---------- */
@@ -48,49 +46,108 @@ export const navLinks = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
   { label: "Products", href: "#products" },
-  { label: "Applications", href: "#applications" },
-  { label: "Manufacturing", href: "#manufacturing" },
+  { label: "Uses", href: "#applications" },
+  { label: "Supply", href: "#supply" },
   { label: "Quality", href: "#quality" },
   { label: "Gallery", href: "#gallery" },
 ];
 
 export const headerCta = { label: "Contact Us", href: "#contact" };
 
+/* ---------- Countryside photos ----------
+   Free photos from Unsplash (unsplash.com/license: free for commercial use,
+   credit not required but given here as a courtesy). They set the mood;
+   product photos stay the main pictures. */
+const unsplash = (name, photoId) => ({ name, url: `https://unsplash.com/photos/${photoId}` });
+
+export const countryside = {
+  hero: {
+    src: "/images/countryside/paddy-fields-bihar.jpg",
+    credit: unsplash("Manish Patel", "tWVhvQEwZvg"),
+    place: "Paddy fields, Kutlupur, Bihar",
+  },
+  afterAbout: {
+    src: "/images/countryside/tractor-bullocks-paddy.jpg",
+    alt: "Farmers working a paddy field with a tractor and a pair of bullocks",
+    credit: unsplash("Rajesh Ram", "HOOKgN_zIY8"),
+    localLine: "धरती की सेवा, हर मौसम में",
+    line: "Serving the land, in every season.",
+  },
+  beforeContact: {
+    src: "/images/countryside/paddy-planting-odisha.jpg",
+    alt: "Women planting paddy seedlings in a flooded field below green hills, Odisha",
+    credit: unsplash("Jagamohan Senapati", "GX94kzfVaYY"),
+    localLine: "देश के हर गाँव तक",
+    line: "Delivering to every village in the country.",
+  },
+  contactPanel: {
+    src: "/images/countryside/tractor-paddy.jpg",
+    alt: "Tractor preparing a wet paddy field",
+    credit: unsplash("aboodi vesakaran", "VNRqsX4DH2U"),
+  },
+};
+
 /* ---------- Hero ---------- */
 export const hero = {
-  eyebrow: "Tagline placeholder",
-  title: "Main Heading Placeholder For Your Business",
+  eyebrow: "Nagpur · Delivering across India",
+  // Short Hindi line shown above the heading ("From the field to the godown").
+  localLine: "खेत से गोदाम तक",
+  title: "Save every drop. Protect every harvest.",
   description:
-    "Short description placeholder. Replace this with one or two sentences that explain what your company does.",
-  primaryCta: { label: "Explore Products", href: "#products" },
-  secondaryCta: { label: "Get In Touch", href: "#contact" },
-  image: "",
-  imageHint: "Recommended 1600 × 1200",
-  highlights: ["Highlight point one", "Highlight point two", "Highlight point three"],
-  floatingCard: { title: "Card title", text: "Short supporting text" },
+    "RPE pond liners, tarpaulins and poultry curtains for Indian farms, fisheries and poultry sheds. Supplied with test certificate, installed on site and delivered to your village.",
+  primaryCta: { label: "See products & rates", href: "#products" },
+  secondaryCta: { label: "WhatsApp us" }, // link is built from the first phone number
+  // Hero slideshow: changes every 5 seconds. Each slide links to its product page.
+  slides: [
+    {
+      image: "/images/products/pond-liner-water.jpg",
+      alt: "Farm pond lined with A1 RPE pond liner, with cattle grazing beyond the fence",
+      title: "Farm pond lined with our RPE liner",
+      text: "IS 15351 · 5-year warranty",
+      slug: "pond-liner",
+    },
+    {
+      image: "/images/products/tarpaulin-orange-bales.jpg",
+      alt: "Stacks of UV-treated tarpaulin bales",
+      title: "Tarpaulins in stock, all sizes",
+      text: "Crop, truck and godown covers",
+      slug: "tarpaulin",
+    },
+    {
+      image: "/images/products/poultry-curtain-ceiling.jpg",
+      alt: "Poultry shed fitted with curtain ceiling and side walls",
+      title: "Poultry curtains, 120 GSM",
+      text: "Side curtains and false ceilings",
+      slug: "poultry-curtain",
+    },
+  ],
 };
 
 /* ---------- About ---------- */
 export const about = {
   eyebrow: "About Us",
-  title: "About Section Heading Placeholder",
+  title: "Made for the farm. Priced for the farmer.",
   paragraphs: [
-    "Paragraph placeholder. Introduce your company here in a few short sentences.",
-    "Second paragraph placeholder. Add more detail about what you do and who you serve.",
+    "A1 Enterprise supplies the sheets and liners that farms run on: RPE pond liners that hold water through the dry months, tarpaulins that keep grain and goods dry, and curtains that protect poultry sheds from rain, wind and sun.",
+    "We are based in Nagpur and deliver anywhere in India. Rates are clear and upfront, every supply comes with a test certificate, and for pond liners our own team measures the site and installs the liner.",
   ],
-  points: ["Key point placeholder", "Key point placeholder", "Key point placeholder", "Key point placeholder"],
-  cta: { label: "Read More", href: "#" },
-  image: "",
-  secondaryImage: "",
-  badge: { title: "Badge title", text: "Badge text" },
+  points: ["IS 15351 certified pond liner", "Test certificate with every supply", "Installation on site", "Delivery across India"],
+  cta: { label: "See our products", href: "#products" },
+  image: "/images/products/pond-liner-sunset.jpg",
+  imageAlt: "Full farm pond lined with our RPE liner, at sunset",
+  secondaryImage: "/images/products/tarpaulin-warehouse.jpg",
+  secondaryImageAlt: "Tarpaulin bales in the A1 Enterprise warehouse",
+  badge: { title: "5-year warranty", text: "on RPE pond liner" },
 };
 
 /* ---------- Products ---------- */
 export const productsSection = {
   eyebrow: "Our Products",
-  title: "Products Section Heading",
-  description: "Short introduction placeholder for your product range.",
-  cta: { label: "View All Products", href: "#" },
+  title: "Liners, covers and curtains for every season",
+  description: "Rates are shown per unit, plus GST. Every supply comes with a test certificate.",
+  cta: { label: "Ask for today's rates", href: "#contact" },
+  // Shown under the product cards.
+  alsoAvailable: "Also available: truck tarpaulins in all sizes, green net, and LD, HDPE and PP bags and sheets.",
 };
 
 /*
@@ -247,101 +304,101 @@ export const products = [
   pondLiner,
   tarpaulin,
   poultryCurtain,
-  ...Array.from({ length: 3 }, (_, i) => ({
-    id: i + 4,
-    title: `Product Name ${String(i + 4).padStart(2, "0")}`,
-    category: "Category",
-    description: "Short product description placeholder.",
-    image: "",
-    href: "#",
-  })),
 ].map((p) => (p.slug ? { ...p, href: `#/products/${p.slug}` } : p));
 
 /* ---------- Applications ---------- */
 export const applicationsSection = {
-  eyebrow: "Applications",
-  title: "Applications Section Heading",
-  description: "Short introduction placeholder for the industries or uses you serve.",
+  eyebrow: "Where it's used",
+  title: "From the farm pond to the poultry shed",
+  description: "Our products work wherever water needs holding, or goods and animals need protecting from the weather.",
 };
 
-export const applications = Array.from({ length: 6 }, (_, i) => ({
-  id: i + 1,
-  title: `Application ${String(i + 1).padStart(2, "0")}`,
-  text: "Short caption placeholder",
-  image: "",
-}));
+export const applications = [
+  { id: 1, title: "Farm ponds", text: "Hold rain and borewell water through the dry months", image: "/images/products/pond-liner-filled.jpg" },
+  { id: 2, title: "Fisheries", text: "Clean, seepage-free ponds for fish farming", image: "/images/products/pond-liner-ducks.jpg" },
+  { id: 3, title: "Water storage", text: "Large lined tanks for irrigation and supply", image: "/images/products/pond-liner-filling.jpg" },
+  { id: 4, title: "Crop and grain covering", text: "Keep harvest and fodder dry in the field", image: "/images/products/tarpaulin-orange-bales.jpg" },
+  { id: 5, title: "Trucks and godowns", text: "Truck tarpaulins and covers for stored goods", image: "/images/products/tarpaulin-blue-bales.jpg" },
+  { id: 6, title: "Poultry sheds", text: "Side curtains and false ceilings for steady temperatures", image: "/images/products/poultry-curtain-shed.jpg" },
+];
 
 /* ---------- Why Choose Us ---------- */
 export const whyChooseUsSection = {
-  eyebrow: "Why Choose Us",
-  title: "Why Choose Us Heading",
-  description: "Short introduction placeholder for your key strengths.",
+  eyebrow: "Why A1 Enterprise",
+  title: "What every customer gets",
+  description: "Whether you need one pond liner or a truckload of tarpaulins, the same promises apply.",
 };
 
-// Swap each icon for one that fits your real feature.
 export const features = [
-  { icon: Box, title: "Feature Title 01", text: "Short feature description placeholder." },
-  { icon: Shapes, title: "Feature Title 02", text: "Short feature description placeholder." },
-  { icon: Settings2, title: "Feature Title 03", text: "Short feature description placeholder." },
-  { icon: ShieldCheck, title: "Feature Title 04", text: "Short feature description placeholder." },
-  { icon: Truck, title: "Feature Title 05", text: "Short feature description placeholder." },
-  { icon: Headset, title: "Feature Title 06", text: "Short feature description placeholder." },
+  { icon: BadgeCheck, title: "Certified material", text: "RPE pond liner made to IS 15351, Type 2, and UV-stabilised for years in the sun." },
+  { icon: FileCheck2, title: "Test certificate", text: "Every supply comes with a test certificate, so you know exactly what you are buying." },
+  { icon: Wrench, title: "Installed by our team", text: "For pond liners, we measure the site, lay the liner and anchor the edges." },
+  { icon: IndianRupee, title: "Clear rates", text: "Prices are listed per square metre or per kg, plus GST. No hidden charges." },
+  { icon: Truck, title: "Delivery across India", text: "We dispatch from Nagpur to farms, villages and towns anywhere in the country." },
+  { icon: MessageCircle, title: "Talk on WhatsApp", text: "Send your size and quantity on WhatsApp and get a quote quickly." },
 ];
 
-/* ---------- Manufacturing ---------- */
-export const manufacturing = {
-  eyebrow: "Manufacturing",
-  title: "Manufacturing Section Heading",
+/* ---------- Supply (stock and dispatch) ---------- */
+export const supply = {
+  eyebrow: "Stock & Supply",
+  title: "Ready stock, packed and dispatched from Nagpur",
   description:
-    "Description placeholder. Explain your manufacturing setup, process and capabilities here.",
+    "Tarpaulins and curtains are kept in stock and packed in bales for safe transport. Pond liners are supplied to your measurements and installed on site.",
   capabilities: [
-    { title: "Capability 01", text: "Short description placeholder." },
-    { title: "Capability 02", text: "Short description placeholder." },
-    { title: "Capability 03", text: "Short description placeholder." },
-    { title: "Capability 04", text: "Short description placeholder." },
+    { title: "Ready stock", text: "Tarpaulins in all common sizes, in silver, orange and blue." },
+    { title: "Truck tarpaulins", text: "Available in every common truck size." },
+    { title: "Packed in bales", text: "Strapped and labelled for safe transport." },
+    { title: "Dispatch across India", text: "Delivery to your farm, village or town." },
   ],
-  cta: { label: "Learn More", href: "#" },
-  mainImage: "",
-  sideImages: ["", ""],
+  cta: { label: "Ask about stock", href: "#contact" },
+  mainImage: "/images/products/tarpaulin-silver-stock.jpg",
+  mainImageAlt: "Silver tarpaulin bales stacked in the packing area",
+  sideImages: [
+    { src: "/images/products/tarpaulin-silver-bales.jpg", alt: "Labelled silver PE tarpaulin bales" },
+    { src: "/images/products/tarpaulin-blue-bales.jpg", alt: "Blue tarpaulin bales ready for dispatch" },
+  ],
 };
 
 /* ---------- Quality Assurance ---------- */
 export const quality = {
-  eyebrow: "Quality Assurance",
-  title: "Quality Assurance Heading",
-  description: "Short introduction placeholder for your quality and testing process.",
-  // Testing / inspection steps
+  eyebrow: "Quality",
+  title: "Checked before it leaves us. Fitted right on site.",
+  description: "How a pond liner order goes, from your first call to a pond ready to fill.",
   steps: [
-    { icon: ClipboardCheck, title: "Process Step 01", text: "Short step description placeholder." },
-    { icon: FlaskConical, title: "Process Step 02", text: "Short step description placeholder." },
-    { icon: Microscope, title: "Process Step 03", text: "Short step description placeholder." },
-    { icon: Gauge, title: "Process Step 04", text: "Short step description placeholder." },
+    { icon: Ruler, title: "Site measurement", text: "Our team measures the pond so the liner fits the length, width and slopes." },
+    { icon: PackageCheck, title: "Certified material", text: "500 micron, Type 2 liner made to IS 15351 and UV-stabilised." },
+    { icon: FileCheck2, title: "Test certificate", text: "Supplied with the material, so you have proof of quality on paper." },
+    { icon: ClipboardCheck, title: "Installation", text: "We lay the liner and anchor the edges, ready for filling." },
   ],
-  certificationsTitle: "Certifications",
-  certificationsDescription: "Add your certificates and approvals here.",
+  certificationsTitle: "What comes with your order",
   certIcon: FileCheck2,
-  // Add your real certificates: { name: "...", image: "/images/cert-1.png" }
   certifications: [
-    { name: "Certificate Name", image: "" },
-    { name: "Certificate Name", image: "" },
-    { name: "Certificate Name", image: "" },
-    { name: "Certificate Name", image: "" },
+    { name: "Test certificate", text: "With every supply of pond liner, tarpaulin and poultry curtain" },
+    { name: "IS 15351, Type 2", text: "RPE pond liner, 500 micron" },
+    { name: "5-year warranty", text: "On RPE pond liner" },
+    { name: "UV treatment", text: "Pond liner and tarpaulin, for long outdoor life" },
   ],
-  labImage: "",
+  labImage: "/images/products/pond-liner-slope.jpg",
+  labImageAlt: "Pond liner on a long sloped embankment",
 };
 
 /* ---------- Project Gallery ---------- */
 export const gallerySection = {
-  eyebrow: "Project Gallery",
-  title: "Gallery Section Heading",
-  description: "Short introduction placeholder for your projects and work.",
+  eyebrow: "Our Work",
+  title: "Ponds, sheds and stock from our customers' farms",
+  description: "Click any photo to see it larger.",
 };
 
-export const gallery = Array.from({ length: 8 }, (_, i) => ({
-  id: i + 1,
-  title: `Project Title ${String(i + 1).padStart(2, "0")}`,
-  image: "",
-}));
+export const gallery = [
+  { id: 1, title: "Pond liner laid out before filling", image: "/images/products/pond-liner-empty.jpg" },
+  { id: 2, title: "Newly installed farm pond", image: "/images/products/pond-liner-new-site.jpg" },
+  { id: 3, title: "Poultry shed with curtain ceiling", image: "/images/products/poultry-curtain-ceiling.jpg" },
+  { id: 4, title: "Lined pond with soil-anchored edges", image: "/images/products/pond-liner-side.jpg" },
+  { id: 5, title: "Large pond during installation", image: "/images/products/pond-liner-installation.jpg" },
+  { id: 6, title: "Side curtain on a poultry shed", image: "/images/products/poultry-curtain-side.jpg" },
+  { id: 7, title: "Silver curtain along a shed", image: "/images/products/poultry-curtain-outside.jpg" },
+  { id: 8, title: "Orange tarpaulin bales in stock", image: "/images/products/tarpaulin-warehouse.jpg" },
+];
 
 /* ---------- Contact ---------- */
 /* Phone numbers take calls and WhatsApp. `number` is in international format. */
@@ -357,25 +414,24 @@ export const whatsappLink = (number, text = "") =>
 
 export const contact = {
   eyebrow: "Contact Us",
-  title: "Contact Section Heading",
-  description: "Short introduction placeholder inviting visitors to send an inquiry.",
+  title: "Call, WhatsApp or email us",
+  description: "Tell us what you need, the size and the quantity. We will reply with rates and delivery details.",
   // Each row lists one or more entries: { text, href }.
   // Phone numbers are built from `phones` and emails from `emails` below.
   details: [
-    { icon: MapPin, label: "Address", entries: [{ text: "Your address here" }] },
+    { icon: MapPin, label: "Based in", entries: [{ text: "Nagpur, Maharashtra" }] },
     {
       icon: Phone,
       label: "Call / WhatsApp",
       entries: phones.map((p) => ({ text: p.display, href: `tel:${p.number}`, whatsapp: whatsappLink(p.number) })),
     },
     { icon: Mail, label: "Email", entries: emails.map((e) => ({ text: e, href: `mailto:${e}` })) },
-    { icon: Clock, label: "Working Hours", entries: [{ text: "Your working hours" }] },
   ],
   // Options for the "Product of interest" dropdown.
   productOptions: products.map((p) => p.title),
-  submitLabel: "Send Inquiry",
-  // Shown after submit until you connect the form to a backend/email service.
-  successMessage: "Thank you. This form is not connected yet. Connect it to your email service or backend.",
+  // The form opens WhatsApp with the enquiry filled in (no server needed).
+  submitLabel: "Send on WhatsApp",
+  successMessage: "WhatsApp has opened with your enquiry. Press send there and we will reply soon.",
   mapImage: "",
 };
 
@@ -384,8 +440,8 @@ export const footer = {
   quickLinksTitle: "Quick Links",
   productLinksTitle: "Products",
   contactTitle: "Contact",
-  bottomLinks: [
-    { label: "Privacy Policy", href: "#" },
-    { label: "Terms of Use", href: "#" },
-  ],
+  ctaTitle: "Need a pond liner, tarpaulin or poultry curtain?",
+  ctaLocal: "आज ही संपर्क करें", // "Get in touch today"
+  ctaText: "Call or WhatsApp for today's rates and delivery to your village.",
+  bottomLinks: [],
 };
