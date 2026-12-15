@@ -39,7 +39,7 @@ export const company = {
   wordmark: "A1 Enterprise",
   wordmarkSub: "Nagpur · India",
   shortDescription:
-    "Pond liners, tarpaulins and poultry curtains for farms, fisheries and poultry sheds. Based in Nagpur, delivering across India.",
+    "Pond liners, industrial tarpaulins and poultry curtains for farms, fisheries and poultry sheds. Based in Nagpur, delivering across India.",
 };
 
 /* ---------- Navigation ---------- */
@@ -95,7 +95,7 @@ export const hero = {
   localLine: "गोदाम से खेत तक",
   title: "Save every drop of water. Protect every harvest.",
   description:
-    "We supply pond liners, tarpaulins and poultry curtains to farms, fisheries and poultry sheds across India. Every order includes a test certificate, and our own team installs pond liners on site.",
+    "We supply pond liners, industrial tarpaulins and poultry curtains to farms, fisheries and poultry sheds across India. Every order includes a test certificate, and our own team installs pond liners on site.",
   primaryCta: { label: "See products & prices", href: "#products" },
   secondaryCta: { label: "WhatsApp us" }, // link is built from the first phone number
   // Hero slideshow: changes every 5 seconds. Each slide links to its product page.
@@ -110,7 +110,7 @@ export const hero = {
     {
       image: "/images/products/tarpaulin-orange-bales.jpg",
       alt: "Stacks of UV-treated tarpaulin bales",
-      title: "Tarpaulins in all sizes",
+      title: "Industrial tarpaulins in all sizes",
       text: "Covers for crops, trucks and warehouses",
       slug: "tarpaulin",
     },
@@ -129,7 +129,7 @@ export const about = {
   eyebrow: "About Us",
   title: "Quality products for farmers, at fair prices.",
   paragraphs: [
-    "A1 Enterprise supplies three essential products for farms. Our pond liners store water for the dry months, our tarpaulins keep grain and goods dry, and our poultry curtains protect sheds from rain, wind and sun.",
+    "A1 Enterprise supplies three essential products for farms. Our pond liners store water for the dry months, our industrial tarpaulins keep grain and goods dry, and our poultry curtains protect sheds from rain, wind and sun.",
     "We are based in Nagpur and deliver across India. Our prices are clear, and every order comes with a test certificate. For pond liners, our own team measures your site and installs the liner.",
   ],
   points: ["IS 15351 certified pond liners", "Test certificate with every order", "On-site pond liner installation", "Delivery across India"],
@@ -210,19 +210,19 @@ const pondLiner = {
 const tarpaulin = {
   id: 2,
   slug: "tarpaulin",
-  title: "Tarpaulin",
+  title: "Industrial Tarpaulin",
   category: "Covers",
   description:
-    "UV-treated PE tarpaulins and truck tarpaulins in all sizes, for farms, transport and storage. Supplied with test certificate.",
+    "UV-treated industrial PE tarpaulins and truck tarpaulins in all sizes, for farms, transport and storage. Supplied with test certificate.",
   image: "/images/products/tarpaulin-blue-bales.jpg",
   details: {
     summary:
-      "Waterproof, UV-treated PE tarpaulins for covering crops, stored goods, trucks and materials. Available in all sizes, including truck tarpaulins, supplied with a test certificate and delivered anywhere in India.",
+      "Waterproof, UV-treated industrial PE tarpaulins for covering crops, stored goods, trucks and materials. Available in all sizes, including truck tarpaulins, supplied with a test certificate and delivered anywhere in India.",
     price: {
       amount: "₹190",
       unit: "per kg",
       tax: "+ GST",
-      note: "UV-treated PE tarpaulin · All sizes",
+      note: "UV-treated industrial PE tarpaulin · All sizes",
     },
     highlight: "UV treated · Test certificate · All sizes · Delivery across India",
     overview: [
@@ -262,6 +262,7 @@ const poultryCurtain = {
   id: 3,
   slug: "poultry-curtain",
   title: "Poultry Curtain",
+  weight: "120 GSM", // shown next to the price on the home page
   category: "Poultry",
   description: "120 GSM curtains for poultry shed sides and ceilings. Supplied with test certificate.",
   image: "/images/products/poultry-curtain-shed.jpg",
@@ -443,7 +444,7 @@ export const footer = {
   quickLinksTitle: "Quick Links",
   productLinksTitle: "Products",
   contactTitle: "Contact",
-  ctaTitle: "Need a pond liner, tarpaulin or poultry curtain?",
+  ctaTitle: "Need a pond liner, industrial tarpaulin or poultry curtain?",
   ctaLocal: "आज ही संपर्क करें", // "Get in touch today"
   ctaText: "Call or WhatsApp us for today's prices and delivery to your village.",
   bottomLinks: [],

@@ -95,6 +95,7 @@ export default function Hero() {
                     <span className="mt-0.5 block text-sm text-muted">
                       <span className="font-semibold text-red">{p.details.price.amount}</span> {p.details.price.unit}{" "}
                       {p.details.price.tax}
+                      {p.weight && <span className="font-semibold text-ink"> · {p.weight}</span>}
                     </span>
                   </span>
                   <ArrowRight className="h-4 w-4 shrink-0 text-ink/30 transition-colors group-hover:text-red" />
