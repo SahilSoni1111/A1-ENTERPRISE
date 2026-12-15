@@ -7,7 +7,7 @@ import { Toran, WarliBand } from "../ui/Folk";
 import { currentLang } from "../../i18n";
 import { hero, products, phones, whatsappLink, countryside } from "../../data/siteContent";
 
-const whatsapp = phones[0] ? whatsappLink(phones[0].number, "Hello A1 Enterprise, I would like to know your rates.") : "#contact";
+const whatsapp = phones[0] ? whatsappLink(phones[0].number, "Hello A1 Enterprise, I would like to know your prices.") : "#contact";
 
 export default function Hero() {
   const priced = products.filter((p) => p.details?.price);

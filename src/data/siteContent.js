@@ -91,27 +91,27 @@ export const countryside = {
 /* ---------- Hero ---------- */
 export const hero = {
   eyebrow: "Nagpur · Delivering across India",
-  // Short Hindi line shown above the heading ("From the field to the godown").
-  localLine: "खेत से गोदाम तक",
-  title: "Save every drop. Protect every harvest.",
+  // Short Hindi line shown above the heading ("From the warehouse to the farm").
+  localLine: "गोदाम से खेत तक",
+  title: "Save every drop of water. Protect every harvest.",
   description:
-    "RPE pond liners, tarpaulins and poultry curtains for Indian farms, fisheries and poultry sheds. Supplied with test certificate, installed on site and delivered to your village.",
-  primaryCta: { label: "See products & rates", href: "#products" },
+    "We supply pond liners, tarpaulins and poultry curtains to farms, fisheries and poultry sheds across India. Every order includes a test certificate, and our own team installs pond liners on site.",
+  primaryCta: { label: "See products & prices", href: "#products" },
   secondaryCta: { label: "WhatsApp us" }, // link is built from the first phone number
   // Hero slideshow: changes every 5 seconds. Each slide links to its product page.
   slides: [
     {
       image: "/images/products/pond-liner-water.jpg",
-      alt: "Farm pond lined with A1 RPE pond liner, with cattle grazing beyond the fence",
-      title: "Farm pond lined with our RPE liner",
+      alt: "Farm pond lined with an A1 pond liner, with cattle grazing beyond the fence",
+      title: "Farm pond with our pond liner",
       text: "IS 15351 · 5-year warranty",
       slug: "pond-liner",
     },
     {
       image: "/images/products/tarpaulin-orange-bales.jpg",
       alt: "Stacks of UV-treated tarpaulin bales",
-      title: "Tarpaulins in stock, all sizes",
-      text: "Crop, truck and godown covers",
+      title: "Tarpaulins in all sizes",
+      text: "Covers for crops, trucks and warehouses",
       slug: "tarpaulin",
     },
     {
@@ -127,26 +127,26 @@ export const hero = {
 /* ---------- About ---------- */
 export const about = {
   eyebrow: "About Us",
-  title: "Made for the farm. Priced for the farmer.",
+  title: "Quality products for farmers, at fair prices.",
   paragraphs: [
-    "A1 Enterprise supplies the sheets and liners that farms run on: RPE pond liners that hold water through the dry months, tarpaulins that keep grain and goods dry, and curtains that protect poultry sheds from rain, wind and sun.",
-    "We are based in Nagpur and deliver anywhere in India. Rates are clear and upfront, every supply comes with a test certificate, and for pond liners our own team measures the site and installs the liner.",
+    "A1 Enterprise supplies three essential products for farms. Our pond liners store water for the dry months, our tarpaulins keep grain and goods dry, and our poultry curtains protect sheds from rain, wind and sun.",
+    "We are based in Nagpur and deliver across India. Our prices are clear, and every order comes with a test certificate. For pond liners, our own team measures your site and installs the liner.",
   ],
-  points: ["IS 15351 certified pond liner", "Test certificate with every supply", "Installation on site", "Delivery across India"],
+  points: ["IS 15351 certified pond liners", "Test certificate with every order", "On-site pond liner installation", "Delivery across India"],
   cta: { label: "See our products", href: "#products" },
   image: "/images/products/pond-liner-sunset.jpg",
-  imageAlt: "Full farm pond lined with our RPE liner, at sunset",
+  imageAlt: "Full farm pond lined with our pond liner, at sunset",
   secondaryImage: "/images/products/tarpaulin-warehouse.jpg",
   secondaryImageAlt: "Tarpaulin bales in the A1 Enterprise warehouse",
-  badge: { title: "5-year warranty", text: "on RPE pond liner" },
+  badge: { title: "5-year warranty", text: "on pond liners" },
 };
 
 /* ---------- Products ---------- */
 export const productsSection = {
   eyebrow: "Our Products",
   title: "Liners, covers and curtains for every season",
-  description: "Rates are shown per unit, plus GST. Every supply comes with a test certificate.",
-  cta: { label: "Ask for today's rates", href: "#contact" },
+  description: "Prices are shown per unit, plus GST. Every order comes with a test certificate.",
+  cta: { label: "Ask for today's prices", href: "#contact" },
   // Shown under the product cards.
   alsoAvailable: "Also available: truck tarpaulins in all sizes, green net, and LD, HDPE and PP bags and sheets.",
 };
@@ -158,12 +158,14 @@ export const productsSection = {
 const pondLiner = {
   id: 1,
   slug: "pond-liner",
-  title: "RPE Pond Liner",
+  title: "Pond Liner",
   category: "Geomembrane",
   description:
     "500 micron, Type 2, IS 15351 pond liner. UV-stabilised, 5-year warranty, supplied with test certificate and installation.",
   image: "/images/products/pond-liner-filled.jpg",
   details: {
+    // Full name, used only on the product's own page.
+    title: "RPE Pond Liner",
     summary:
       "Heavy-duty RPE pond liner that keeps farm ponds, fish ponds and water tanks watertight. Certified to IS 15351 Type 2, UV-stabilised, and installed on site by our own team.",
     price: {
@@ -224,7 +226,7 @@ const tarpaulin = {
     },
     highlight: "UV treated · Test certificate · All sizes · Delivery across India",
     overview: [
-      "Rain, dust and sun spoil grain, fodder and stored material quickly. Our tarpaulins keep them dry and covered, in the field, in the godown and on the road.",
+      "Rain, dust and sun spoil grain, fodder and stored material quickly. Our tarpaulins keep them dry and covered, in the field, in the warehouse and on the road.",
       "They are made from woven polyethylene laminated for water resistance, and UV-treated so they last through long outdoor use.",
       "We stock standard sheet sizes and truck tarpaulins in every common size, in silver, orange and blue. Tarpaulins are priced by weight, packed in bales, supplied with a test certificate and dispatched anywhere in India.",
     ],
@@ -242,10 +244,10 @@ const tarpaulin = {
       "Agriculture and crop covering",
       "Truck and transport covering",
       "Covering stored goods and materials",
-      "Godown and warehouse storage",
+      "Warehouse storage",
     ],
     alsoAvailable:
-      "Also available: green net, LD, HDPE and PP bags and sheets, and poultry curtains. Ask us for current rates.",
+      "Also available: green net, LD, HDPE and PP bags and sheets, and poultry curtains. Ask us for current prices.",
     gallery: [
       { src: "/images/products/tarpaulin-blue-bales.jpg", alt: "Blue tarpaulin bales ready for dispatch" },
       { src: "/images/products/tarpaulin-warehouse.jpg", alt: "Orange tarpaulin bales in our warehouse" },
@@ -309,17 +311,17 @@ export const products = [
 
 /* ---------- Applications ---------- */
 export const applicationsSection = {
-  eyebrow: "Where it's used",
+  eyebrow: "Where they are used",
   title: "From the farm pond to the poultry shed",
-  description: "Our products work wherever water needs holding, or goods and animals need protecting from the weather.",
+  description: "Our products store water and protect crops, goods and poultry from the weather.",
 };
 
 export const applications = [
-  { id: 1, title: "Farm ponds", text: "Hold rain and borewell water through the dry months", image: "/images/products/pond-liner-filled.jpg" },
+  { id: 1, title: "Farm ponds", text: "Store rainwater and borewell water through the dry months", image: "/images/products/pond-liner-filled.jpg" },
   { id: 2, title: "Fisheries", text: "Clean, seepage-free ponds for fish farming", image: "/images/products/pond-liner-ducks.jpg" },
   { id: 3, title: "Water storage", text: "Large lined tanks for irrigation and supply", image: "/images/products/pond-liner-filling.jpg" },
   { id: 4, title: "Crop and grain covering", text: "Keep harvest and fodder dry in the field", image: "/images/products/tarpaulin-orange-bales.jpg" },
-  { id: 5, title: "Trucks and godowns", text: "Truck tarpaulins and covers for stored goods", image: "/images/products/tarpaulin-blue-bales.jpg" },
+  { id: 5, title: "Trucks and warehouses", text: "Truck tarpaulins and covers for stored goods", image: "/images/products/tarpaulin-blue-bales.jpg" },
   { id: 6, title: "Poultry sheds", text: "Side curtains and false ceilings for steady temperatures", image: "/images/products/poultry-curtain-shed.jpg" },
 ];
 
@@ -327,16 +329,16 @@ export const applications = [
 export const whyChooseUsSection = {
   eyebrow: "Why A1 Enterprise",
   title: "What every customer gets",
-  description: "Whether you need one pond liner or a truckload of tarpaulins, the same promises apply.",
+  description: "Whether you need one pond liner or a truckload of tarpaulins, you get the same quality and service.",
 };
 
 export const features = [
-  { icon: BadgeCheck, title: "Certified material", text: "RPE pond liner made to IS 15351, Type 2, and UV-stabilised for years in the sun." },
-  { icon: FileCheck2, title: "Test certificate", text: "Every supply comes with a test certificate, so you know exactly what you are buying." },
+  { icon: BadgeCheck, title: "Certified material", text: "Our pond liners are made to IS 15351, Type 2, and UV-stabilised for long outdoor use." },
+  { icon: FileCheck2, title: "Test certificate", text: "Every order comes with a test certificate, so you know exactly what you are buying." },
   { icon: Wrench, title: "Installed by our team", text: "For pond liners, we measure the site, lay the liner and anchor the edges." },
-  { icon: IndianRupee, title: "Clear rates", text: "Prices are listed per square metre or per kg, plus GST. No hidden charges." },
+  { icon: IndianRupee, title: "Clear prices", text: "Prices are listed per square metre or per kg, plus GST. No hidden charges." },
   { icon: Truck, title: "Delivery across India", text: "We dispatch from Nagpur to farms, villages and towns anywhere in the country." },
-  { icon: MessageCircle, title: "Talk on WhatsApp", text: "Send your size and quantity on WhatsApp and get a quote quickly." },
+  { icon: MessageCircle, title: "Quick quotes on WhatsApp", text: "Send us the size and quantity you need, and we will reply with a quote." },
 ];
 
 /* ---------- Supply (stock and dispatch) ---------- */
@@ -363,21 +365,21 @@ export const supply = {
 /* ---------- Quality Assurance ---------- */
 export const quality = {
   eyebrow: "Quality",
-  title: "Checked before it leaves us. Fitted right on site.",
-  description: "How a pond liner order goes, from your first call to a pond ready to fill.",
+  title: "Tested before dispatch. Installed correctly on site.",
+  description: "How we handle a pond liner order, from site measurement to a pond that is ready to fill.",
   steps: [
     { icon: Ruler, title: "Site measurement", text: "Our team measures the pond so the liner fits the length, width and slopes." },
     { icon: PackageCheck, title: "Certified material", text: "500 micron, Type 2 liner made to IS 15351 and UV-stabilised." },
-    { icon: FileCheck2, title: "Test certificate", text: "Supplied with the material, so you have proof of quality on paper." },
+    { icon: FileCheck2, title: "Test certificate", text: "Supplied with the material, so you have written proof of quality." },
     { icon: ClipboardCheck, title: "Installation", text: "We lay the liner and anchor the edges, ready for filling." },
   ],
   certificationsTitle: "What comes with your order",
   certIcon: FileCheck2,
   certifications: [
-    { name: "Test certificate", text: "With every supply of pond liner, tarpaulin and poultry curtain" },
-    { name: "IS 15351, Type 2", text: "RPE pond liner, 500 micron" },
-    { name: "5-year warranty", text: "On RPE pond liner" },
-    { name: "UV treatment", text: "Pond liner and tarpaulin, for long outdoor life" },
+    { name: "Test certificate", text: "With every order of pond liners, tarpaulins and poultry curtains" },
+    { name: "IS 15351, Type 2", text: "Pond liner, 500 micron" },
+    { name: "5-year warranty", text: "On pond liners" },
+    { name: "UV treatment", text: "On pond liners and tarpaulins, for long outdoor use" },
   ],
   labImage: "/images/products/pond-liner-slope.jpg",
   labImageAlt: "Pond liner on a long sloped embankment",
@@ -416,7 +418,7 @@ export const whatsappLink = (number, text = "") =>
 export const contact = {
   eyebrow: "Contact Us",
   title: "Call, WhatsApp or email us",
-  description: "Tell us what you need, the size and the quantity. We will reply with rates and delivery details.",
+  description: "Tell us what you need, the size and the quantity. We will reply with prices and delivery details.",
   // Each row lists one or more entries: { text, href }.
   // Phone numbers are built from `phones` and emails from `emails` below.
   details: [
@@ -443,14 +445,14 @@ export const footer = {
   contactTitle: "Contact",
   ctaTitle: "Need a pond liner, tarpaulin or poultry curtain?",
   ctaLocal: "आज ही संपर्क करें", // "Get in touch today"
-  ctaText: "Call or WhatsApp for today's rates and delivery to your village.",
+  ctaText: "Call or WhatsApp us for today's prices and delivery to your village.",
   bottomLinks: [],
 };
 
 /* ---------- Small interface words used across the site ---------- */
 export const ui = {
   language: "Language",
-  askForRates: "Ask for rates",
+  askForRates: "Ask for prices",
   viewDetails: "View details",
   home: "Home",
   products: "Products",

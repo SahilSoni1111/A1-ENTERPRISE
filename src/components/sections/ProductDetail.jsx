@@ -7,7 +7,8 @@ import { Rangoli } from "../ui/Folk";
 
 /** Full page for one product. Rendered at #/products/<slug>. */
 export default function ProductDetail({ product }) {
-  const { title, category, details } = product;
+  const { category, details } = product;
+  const title = details.title || product.title;
   const { summary, price, highlight, overview = [], specs = [], applications = [], alsoAvailable, gallery = [] } = details;
 
   const enquiry = `Hello A1 Enterprise, I would like details about ${title}.`;
