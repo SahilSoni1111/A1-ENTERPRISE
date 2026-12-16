@@ -411,7 +411,7 @@ export const phones = [
   { display: "+91 93709 61697", number: "+919370961697" },
 ];
 
-export const emails = ["a1enterprisenagpur@gmail.com", "sales@a1enterprise.org"];
+export const emails = ["a1enterprisenagpur@gmail.com"];
 
 export const whatsappLink = (number, text = "") =>
   `https://wa.me/${number.replace(/\D/g, "")}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
