@@ -407,8 +407,8 @@ export const gallery = [
 /* ---------- Contact ---------- */
 /* Phone numbers take calls and WhatsApp. `number` is in international format. */
 export const phones = [
-  { display: "+91 79722 68196", number: "+917972268196" },
   { display: "+91 79723 45360", number: "+917972345360" },
+  { display: "+91 93709 61697", number: "+919370961697" },
 ];
 
 export const emails = ["a1enterprisenagpur@gmail.com", "nitinsoni@a1enterprise.org"];
