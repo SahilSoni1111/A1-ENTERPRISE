@@ -2,7 +2,7 @@ import { ArrowLeft, ArrowRight, Mail, MessageCircle, Phone, ShieldCheck } from "
 import Container from "../ui/Container";
 import Button from "../ui/Button";
 import ProductGallery from "../ui/ProductGallery";
-import { emails, phones, ui, whatsappLink } from "../../data/siteContent";
+import { emails, mailLink, phones, ui, whatsappLink } from "../../data/siteContent";
 import { Rangoli } from "../ui/Folk";
 
 /** Full page for one product. Rendered at #/products/<slug>. */
@@ -75,7 +75,7 @@ export default function ProductDetail({ product }) {
           <div className="mt-8">
             <p className="font-semibold text-ink">{ui.forDetails}</p>
             {mainPhone && (
-              <div className="mt-3 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Button href={whatsappLink(mainPhone.number, enquiry)} target="_blank" rel="noopener noreferrer" size="lg">
                   <MessageCircle className="h-4 w-4" />
                   {ui.whatsappUs}
@@ -83,6 +83,10 @@ export default function ProductDetail({ product }) {
                 <Button href={`tel:${mainPhone.number}`} size="lg" variant="outline">
                   <Phone className="h-4 w-4" />
                   {ui.callNow}
+                </Button>
+                <Button href={mailLink(`Enquiry: ${title}`, enquiry)} size="lg" variant="outline">
+                  <Mail className="h-4 w-4" />
+                  {ui.emailUs}
                 </Button>
               </div>
             )}

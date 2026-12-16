@@ -411,10 +411,16 @@ export const phones = [
   { display: "+91 93709 61697", number: "+919370961697" },
 ];
 
-export const emails = ["a1enterprisenagpur@gmail.com", "nitinsoni@a1enterprise.org"];
+export const emails = ["a1enterprisenagpur@gmail.com", "sales@a1enterprise.org"];
 
 export const whatsappLink = (number, text = "") =>
   `https://wa.me/${number.replace(/\D/g, "")}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+
+/* Opens the visitor's own email app with the message written. Goes to every address in `emails`. */
+export const mailLink = (subject, body = "") =>
+  `mailto:${emails.join(",")}?subject=${encodeURIComponent(subject)}${
+    body ? `&body=${encodeURIComponent(body.replace(/\n/g, "\r\n"))}` : ""
+  }`;
 
 export const contact = {
   eyebrow: "Contact Us",
@@ -433,9 +439,11 @@ export const contact = {
   ],
   // Options for the "Product of interest" dropdown.
   productOptions: products.map((p) => p.title),
-  // The form opens WhatsApp with the enquiry filled in (no server needed).
+  // The form opens WhatsApp or the visitor's email app with the enquiry filled in (no server needed).
   submitLabel: "Send on WhatsApp",
   successMessage: "WhatsApp has opened with your enquiry. Press send there and we will reply soon.",
+  emailLabel: "Send by email",
+  emailSuccessMessage: "Your email app should now open with your enquiry. Press send there. If nothing opens, please use WhatsApp or write to us at:",
   mapImage: "",
 };
 
@@ -460,6 +468,7 @@ export const ui = {
   allProducts: "All products",
   forDetails: "For details, call or WhatsApp",
   whatsappUs: "WhatsApp us",
+  emailUs: "Email us",
   callNow: "Call now",
   callWhatsapp: "Call / WhatsApp",
   email: "Email",
@@ -471,7 +480,7 @@ export const ui = {
   contactInfo: "Contact Information",
   contactInfoText: "For details, call or WhatsApp us, or send an email.",
   sendEnquiry: "Send an enquiry",
-  sendEnquiryText: "Fill this in and press the button. WhatsApp opens with your message ready to send.",
+  sendEnquiryText: "Fill this in and choose WhatsApp or email. It opens with your message ready to send.",
   fieldName: "Full Name",
   fieldCompany: "Company",
   fieldPhone: "Phone / WhatsApp number",

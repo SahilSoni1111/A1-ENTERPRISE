@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { CheckCircle2, ChevronDown, MessageCircle } from "lucide-react";
+import { CheckCircle2, ChevronDown, Mail, MessageCircle } from "lucide-react";
 import Container from "../ui/Container";
 import Reveal from "../ui/Reveal";
 import SectionHeading from "../ui/SectionHeading";
 import { Rangoli } from "../ui/Folk";
-import { contact, countryside, phones, ui, whatsappLink } from "../../data/siteContent";
+import { contact, countryside, emails, mailLink, phones, ui, whatsappLink } from "../../data/siteContent";
 
 const inputClass =
   "w-full rounded-[3px] border border-line bg-white px-4 py-3 text-ink placeholder:text-ink/35 transition-colors focus:border-blue focus:outline-none focus:ring-2 focus:ring-blue/15";
@@ -22,9 +22,10 @@ function Field({ label, id, required, children }) {
 }
 
 export default function Contact() {
-  const [submitted, setSubmitted] = useState(false);
+  const [submitted, setSubmitted] = useState(null); // "whatsapp" | "email"
 
-  // No server needed: the enquiry opens in WhatsApp, ready to send to our first number.
+  // No server needed: the enquiry opens in WhatsApp (our first number) or the visitor's
+  // email app, ready to send. The button pressed decides which.
   const handleSubmit = (e) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
@@ -40,8 +41,14 @@ export default function Contact() {
     ]
       .filter(Boolean)
       .join("\n");
+    if (e.nativeEvent.submitter?.value === "email") {
+      const product = f.get("product");
+      window.location.href = mailLink(product ? `Enquiry: ${product}` : "Enquiry from website", message);
+      setSubmitted("email");
+      return;
+    }
     if (phones[0]) window.open(whatsappLink(phones[0].number, message), "_blank", "noopener");
-    setSubmitted(true);
+    setSubmitted("whatsapp");
   };
 
   return (
@@ -113,16 +120,6 @@ export default function Contact() {
             <h3 className="relative font-display text-3xl font-normal text-ink">{ui.sendEnquiry}</h3>
             <p className="relative mt-2 text-muted">{ui.sendEnquiryText}</p>
 
-            {submitted && (
-              <div
-                className="mt-6 flex items-start gap-3 border-l-4 border-blue bg-white p-4 text-sm text-ink"
-                role="status"
-              >
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-blue" />
-                {contact.successMessage}
-              </div>
-            )}
-
             <form onSubmit={handleSubmit} className="mt-8 grid gap-5 sm:grid-cols-2">
               <Field label={ui.fieldName} id="name" required>
                 <input id="name" name="name" type="text" required placeholder={ui.placeholderName} className={inputClass} />
@@ -166,17 +163,51 @@ export default function Contact() {
                   />
                 </Field>
               </div>
-              <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-4 sm:col-span-2">
                 <p className="text-sm text-muted">{ui.required}</p>
-                <button
-                  type="submit"
-                  className="inline-flex items-center justify-center gap-2 rounded-[3px] bg-red px-7 py-3.5 font-semibold text-white transition-colors hover:bg-red-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  {contact.submitLabel}
-                </button>
+                <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                  <button
+                    type="submit"
+                    value="whatsapp"
+                    className="inline-flex items-center justify-center gap-2 rounded-[3px] bg-red px-7 py-3.5 font-semibold text-white transition-colors hover:bg-red-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    {contact.submitLabel}
+                  </button>
+                  <button
+                    type="submit"
+                    value="email"
+                    className="inline-flex items-center justify-center gap-2 rounded-[3px] border border-ink/25 px-7 py-3.5 font-semibold text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2"
+                  >
+                    <Mail className="h-4 w-4" />
+                    {contact.emailLabel}
+                  </button>
+                </div>
               </div>
             </form>
+
+            {submitted && (
+              <div
+                className="mt-6 flex items-start gap-3 border-l-4 border-blue bg-white p-4 text-sm text-ink"
+                role="status"
+              >
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-blue" />
+                {submitted === "email" ? (
+                  <p className="min-w-0">
+                    {contact.emailSuccessMessage} {emails.map((address, i) => (
+                      <span key={address}>
+                        {i > 0 && ", "}
+                        <a href={`mailto:${address}`} className="break-all font-medium underline hover:text-red">
+                          {address}
+                        </a>
+                      </span>
+                    ))}
+                  </p>
+                ) : (
+                  contact.successMessage
+                )}
+              </div>
+            )}
           </Reveal>
         </div>
       </Container>
